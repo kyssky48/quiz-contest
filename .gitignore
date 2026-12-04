@@ -1,0 +1,35 @@
+# 생성: 2026-12-04 20:16 (KST)
+
+# 의존성과 빌드 결과
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# 비밀 값이 든 환경 변수 파일 (견본만 추적)
+.env
+.env.*
+!.env.example
+
+# Vercel, Supabase 로컬 상태
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Playwright 시험 결과
+test-results/
+playwright-report/
+playwright/.cache/
+.playwright-mcp/
+
+# 클로드 대화 기록 내보내기와 개인 설정 (공고 4.1절 6번: 커밋 금지)
+session-export-*.zip
+.claude/settings.local.json
+
+# 운영체제와 편집기
+.DS_Store
+Thumbs.db
+*.log
