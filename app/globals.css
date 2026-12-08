@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 0 16px;
+}
+
+.site-header {
+  padding: 12px 0;
+  border-bottom: 1px solid #8884;
+}
+
+.site-main {
+  min-height: 70vh;
+  padding: 16px 0;
+}
+
+.site-footer {
+  padding: 12px 0;
+  border-top: 1px solid #8884;
+  font-size: 0.9em;
+  color: #888;
+}
