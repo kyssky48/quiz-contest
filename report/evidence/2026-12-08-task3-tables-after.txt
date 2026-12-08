@@ -1,0 +1,52 @@
+# 생성: 2026-12-08 22:19 (KST)
+# Task 3 마이그레이션(20261208131852_qz_tables) 적용 뒤 npm run test:db 출력
+# git log -1 --oneline: 2897329 chore: Supabase MCP와 Playwright MCP 등록 (브랜치 feat/db-tables, 마이그레이션·시험 파일은 아직 커밋 전)
+
+
+> quiz-contest@0.1.0 test:db
+> node --env-file=.env.test --test --test-concurrency=1 "tests/db/**/*.test.ts"
+
+(node:30408) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/tables.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 외부인(로그인 안 함)
+  ✔ 대회 목록(qz_contests)을 읽는다 (220.6534ms)
+  ✔ qz_profiles을 읽으면 오류이거나 0행 (79.5087ms)
+  ✔ qz_contest_sources을 읽으면 오류이거나 0행 (70.1893ms)
+  ✔ qz_questions을 읽으면 오류이거나 0행 (72.6878ms)
+  ✔ qz_attempts을 읽으면 오류이거나 0행 (166.3876ms)
+  ✔ qz_responses을 읽으면 오류이거나 0행 (75.433ms)
+✔ 외부인(로그인 안 함) (3040.9612ms)
+▶ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501)
+  ✔ qz_profiles insert (697.5334ms)
+  ✔ qz_profiles update (71.9024ms)
+  ✔ qz_profiles delete (95.5123ms)
+  ✔ qz_contests insert (70.8595ms)
+  ✔ qz_contests update (232.6261ms)
+  ✔ qz_contests delete (62.6244ms)
+  ✔ qz_contest_sources insert (70.0886ms)
+  ✔ qz_contest_sources update (69.7656ms)
+  ✔ qz_contest_sources delete (70.246ms)
+  ✔ qz_questions insert (87.5624ms)
+  ✔ qz_questions update (66.3594ms)
+  ✔ qz_questions delete (64.6246ms)
+  ✔ qz_attempts insert (64.8688ms)
+  ✔ qz_attempts update (63.3318ms)
+  ✔ qz_attempts delete (68.0326ms)
+  ✔ qz_responses insert (66.5889ms)
+  ✔ qz_responses update (225.7451ms)
+  ✔ qz_responses delete (76.1629ms)
+✔ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501) (2229.1372ms)
+▶ 프로필 읽기
+  ✔ 응시자는 자기 프로필 1행만 읽는다 (508.2419ms)
+  ✔ 프로필이 없는 사용자(noRole)는 0행 (334.7371ms)
+✔ 프로필 읽기 (844.8299ms)
+ℹ tests 26
+ℹ suites 3
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6633.1717

@@ -1,0 +1,363 @@
+# 생성: 2026-12-08 22:30 (KST)
+# 보안 검토 지적(제약 누락) 보강 전 npm run test:db 출력. constraints.test.ts의 거절 시험은 실패가 맞음
+# git log -1 --oneline: 2897329 chore: Supabase MCP와 Playwright MCP 등록 (브랜치 feat/db-tables, Task 3 파일은 아직 커밋 전)
+
+
+> quiz-contest@0.1.0 test:db
+> node --env-file=.env.test --test --test-concurrency=1 "tests/db/**/*.test.ts"
+
+(node:24192) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 글 열: 원래 값의 길이 제한과 보이는 글자
+  ✔ 표시 이름 30자는 들어가고 31자는 거절 (190.1254ms)
+  ✖ 표시 이름 뒤에 공백을 붙여 30자를 넘기면 거절 (154.3039ms)
+  ✔ 보이지 않는 글자만 있는 표시 이름 거절: " " (273.792ms)
+  ✖ 보이지 않는 글자만 있는 표시 이름 거절: "\t" (78.4954ms)
+  ✖ 보이지 않는 글자만 있는 표시 이름 거절: "\n\r" (80.3252ms)
+  ✖ 보이지 않는 글자만 있는 표시 이름 거절: "　" (77.8632ms)
+  ✖ 보이지 않는 글자만 있는 표시 이름 거절: " " (61.6959ms)
+  ✖ 보이지 않는 글자만 있는 표시 이름 거절: "​" (73.7534ms)
+  ✖ 대회 제목 101자, 보이지 않는 글자만 있는 제목은 거절 (437.2204ms)
+  ✔ 자료 20,001자는 거절 (513.3199ms)
+✖ 글 열: 원래 값의 길이 제한과 보이는 글자 (6167.5868ms)
+▶ 문항: 본문과 선택지
+  ✔ 정상 문항은 들어간다(대조군) (138.5324ms)
+  ✖ 빈 배열 선택지는 거절 (99.3707ms)
+  ✔ 선택지 3개, 5개는 거절 (356.1369ms)
+  ✖ null 선택지, 보이지 않는 글자만 있는 선택지, 201자 선택지는 거절 (135.9082ms)
+  ✖ 보이지 않는 글자만 있는 본문, 501자 본문은 거절 (58.9896ms)
+✖ 문항: 본문과 선택지 (790.9233ms)
+▶ 응시: 행 안의 정합성
+  ✔ 지각 제출(0점)은 들어간다(대조군) (133.6099ms)
+  ✖ 지각인데 점수가 0이 아니면 거절 (69.3226ms)
+  ✖ 제출하지 않았는데 지각이면 거절 (335.0359ms)
+  ✖ 제출 시각이 시작 시각보다 이르면 거절 (78.7826ms)
+  ✖ 점수가 문항 수보다 크면 거절 (77.8655ms)
+  ✖ 문항 순서가 4개나 21개면 거절 (78.1536ms)
+  ✖ 선택지 순서(choice_orders)가 객체가 아니면 거절 (287.3633ms)
+✖ 응시: 행 안의 정합성 (1062.3511ms)
+(node:16712) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/tables.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 외부인(로그인 안 함)
+  ✔ 대회 목록(qz_contests)을 읽는다 (744.4929ms)
+  ✔ qz_profiles을 읽으면 권한 없음(42501) (78.108ms)
+  ✔ qz_contest_sources을 읽으면 권한 없음(42501) (82.1022ms)
+  ✔ qz_questions을 읽으면 권한 없음(42501) (64.808ms)
+  ✔ qz_attempts을 읽으면 권한 없음(42501) (73.9034ms)
+  ✔ qz_responses을 읽으면 권한 없음(42501) (73.1458ms)
+✔ 외부인(로그인 안 함) (3912.2616ms)
+▶ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501)
+  ✔ qz_profiles insert (327.2712ms)
+  ✔ qz_profiles update (77.82ms)
+  ✔ qz_profiles delete (176.6815ms)
+  ✔ qz_contests insert (111.5895ms)
+  ✔ qz_contests update (292.6367ms)
+  ✔ qz_contests delete (71.895ms)
+  ✔ qz_contest_sources insert (83.0932ms)
+  ✔ qz_contest_sources update (64.6919ms)
+  ✔ qz_contest_sources delete (86.9018ms)
+  ✔ qz_questions insert (72.7019ms)
+  ✔ qz_questions update (69.8337ms)
+  ✔ qz_questions delete (68.2704ms)
+  ✔ qz_attempts insert (67.5544ms)
+  ✔ qz_attempts update (98.754ms)
+  ✔ qz_attempts delete (73.2367ms)
+  ✔ qz_responses insert (71.8126ms)
+  ✔ qz_responses update (71.9208ms)
+  ✔ qz_responses delete (62.4902ms)
+✔ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501) (1954.201ms)
+▶ 프로필 읽기
+  ✔ 응시자는 자기 프로필 1행만 읽는다 (283.3885ms)
+  ✔ 프로필이 없는 사용자(noRole)는 0행 (219.0082ms)
+✔ 프로필 읽기 (503.5649ms)
+▶ 남의 행 읽기(RLS select 정책)
+  ✔ 그 대회의 출제자(setterA)는 자료·문항·응시·응답을 모두 읽는다 (307.9451ms)
+  ✔ 다른 출제자(setterB)는 아무것도 읽지 못한다 (516.1388ms)
+  ✔ 응시자(playerA)는 자기 응시·응답만 읽고, 정답이 든 문항과 자료는 읽지 못한다 (257.487ms)
+  ✔ 다른 응시자(playerB)는 남의 응시·응답을 읽지 못한다 (587.7562ms)
+✔ 남의 행 읽기(RLS select 정책) (1671.1747ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 36
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19575.2829
+
+✖ failing tests:
+
+test at tests\db\constraints.test.ts:66:3
+✖ 표시 이름 뒤에 공백을 붙여 30자를 넘기면 거절 (154.3039ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:67:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:71:5
+✖ 보이지 않는 글자만 있는 표시 이름 거절: "\t" (78.4954ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:72:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:71:5
+✖ 보이지 않는 글자만 있는 표시 이름 거절: "\n\r" (80.3252ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:72:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:71:5
+✖ 보이지 않는 글자만 있는 표시 이름 거절: "　" (77.8632ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:72:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:71:5
+✖ 보이지 않는 글자만 있는 표시 이름 거절: " " (61.6959ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:72:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:71:5
+✖ 보이지 않는 글자만 있는 표시 이름 거절: "​" (73.7534ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:72:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:84:3
+✖ 대회 제목 101자, 보이지 않는 글자만 있는 제목은 거절 (437.2204ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:86:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:104:3
+✖ 빈 배열 선택지는 거절 (99.3707ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:105:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:113:3
+✖ null 선택지, 보이지 않는 글자만 있는 선택지, 201자 선택지는 거절 (135.9082ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:115:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:119:3
+✖ 보이지 않는 글자만 있는 본문, 501자 본문은 거절 (58.9896ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:120:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:146:3
+✖ 지각인데 점수가 0이 아니면 거절 (69.3226ms)
+  AssertionError [ERR_ASSERTION]: 제약에 걸려야 하는데 들어감
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:23:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:147:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:150:3
+✖ 제출하지 않았는데 지각이면 거절 (335.0359ms)
+  AssertionError [ERR_ASSERTION]: check 위반(23514)이 아님: 23505 duplicate key value violates unique constraint "qz_attempts_once"
+  
+  '23505' !== '23514'
+  
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:24:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:151:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '23505',
+    expected: '23514',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:154:3
+✖ 제출 시각이 시작 시각보다 이르면 거절 (78.7826ms)
+  AssertionError [ERR_ASSERTION]: check 위반(23514)이 아님: 23505 duplicate key value violates unique constraint "qz_attempts_once"
+  
+  '23505' !== '23514'
+  
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:24:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:156:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '23505',
+    expected: '23514',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:159:3
+✖ 점수가 문항 수보다 크면 거절 (77.8655ms)
+  AssertionError [ERR_ASSERTION]: check 위반(23514)이 아님: 23505 duplicate key value violates unique constraint "qz_attempts_once"
+  
+  '23505' !== '23514'
+  
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:24:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:160:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '23505',
+    expected: '23514',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:163:3
+✖ 문항 순서가 4개나 21개면 거절 (78.1536ms)
+  AssertionError [ERR_ASSERTION]: check 위반(23514)이 아님: 23505 duplicate key value violates unique constraint "qz_attempts_once"
+  
+  '23505' !== '23514'
+  
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:24:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:164:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '23505',
+    expected: '23514',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\constraints.test.ts:169:3
+✖ 선택지 순서(choice_orders)가 객체가 아니면 거절 (287.3633ms)
+  AssertionError [ERR_ASSERTION]: check 위반(23514)이 아님: 23505 duplicate key value violates unique constraint "qz_attempts_once"
+  
+  '23505' !== '23514'
+  
+      at expectCheckViolation (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:24:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts:170:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '23505',
+    expected: '23514',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

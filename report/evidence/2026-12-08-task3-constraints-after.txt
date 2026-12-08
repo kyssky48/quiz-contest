@@ -1,0 +1,90 @@
+# 생성: 2026-12-08 22:33 (KST)
+# 마이그레이션 20261208133326_qz_tables_constraints 적용 뒤 npm run test:db 출력
+# git log -1 --oneline: 2897329 chore: Supabase MCP와 Playwright MCP 등록 (브랜치 feat/db-tables, Task 3 파일은 아직 커밋 전)
+
+
+> quiz-contest@0.1.0 test:db
+> node --env-file=.env.test --test --test-concurrency=1 "tests/db/**/*.test.ts"
+
+(node:16860) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/constraints.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 글 열: 원래 값의 길이 제한과 보이는 글자
+  ✔ 표시 이름 30자는 들어가고 31자는 거절 (363.9916ms)
+  ✔ 표시 이름 뒤에 공백을 붙여 30자를 넘기면 거절 (75.677ms)
+  ✔ 보이지 않는 글자만 있는 표시 이름 거절: " " (81.692ms)
+  ✔ 보이지 않는 글자만 있는 표시 이름 거절: "\t" (83.5161ms)
+  ✔ 보이지 않는 글자만 있는 표시 이름 거절: "\n\r" (70.6994ms)
+  ✔ 보이지 않는 글자만 있는 표시 이름 거절: "　" (110.7191ms)
+  ✔ 보이지 않는 글자만 있는 표시 이름 거절: " " (77.9547ms)
+  ✔ 보이지 않는 글자만 있는 표시 이름 거절: "​" (84.7652ms)
+  ✔ 대회 제목 101자, 보이지 않는 글자만 있는 제목은 거절 (146.3384ms)
+  ✔ 자료 20,001자는 거절 (132.6329ms)
+✔ 글 열: 원래 값의 길이 제한과 보이는 글자 (3142.0457ms)
+▶ 문항: 본문과 선택지
+  ✔ 정상 문항은 들어간다(대조군) (69.9863ms)
+  ✔ 빈 배열 선택지는 거절 (64.729ms)
+  ✔ 선택지 3개, 5개는 거절 (139.561ms)
+  ✔ null 선택지, 보이지 않는 글자만 있는 선택지, 201자 선택지는 거절 (198.0663ms)
+  ✔ 보이지 않는 글자만 있는 본문, 501자 본문은 거절 (140.2339ms)
+✔ 문항: 본문과 선택지 (614.5738ms)
+▶ 응시: 행 안의 정합성
+  ✔ 지각 제출(0점)은 들어간다(대조군) (143.3777ms)
+  ✔ 지각인데 점수가 0이 아니면 거절 (81.8573ms)
+  ✔ 제출하지 않았는데 지각이면 거절 (77.0842ms)
+  ✔ 제출 시각이 시작 시각보다 이르면 거절 (79.9722ms)
+  ✔ 점수가 문항 수보다 크면 거절 (71.7132ms)
+  ✔ 문항 순서가 4개나 21개면 거절 (145.8661ms)
+  ✔ 선택지 순서(choice_orders)가 객체가 아니면 거절 (72.485ms)
+✔ 응시: 행 안의 정합성 (674.7619ms)
+(node:13356) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/tables.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 외부인(로그인 안 함)
+  ✔ 대회 목록(qz_contests)을 읽는다 (68.5328ms)
+  ✔ qz_profiles을 읽으면 권한 없음(42501) (82.3126ms)
+  ✔ qz_contest_sources을 읽으면 권한 없음(42501) (72.8286ms)
+  ✔ qz_questions을 읽으면 권한 없음(42501) (69.762ms)
+  ✔ qz_attempts을 읽으면 권한 없음(42501) (74.3932ms)
+  ✔ qz_responses을 읽으면 권한 없음(42501) (66.6816ms)
+✔ 외부인(로그인 안 함) (3040.2254ms)
+▶ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501)
+  ✔ qz_profiles insert (344.5676ms)
+  ✔ qz_profiles update (72.0051ms)
+  ✔ qz_profiles delete (84.3122ms)
+  ✔ qz_contests insert (64.8904ms)
+  ✔ qz_contests update (60.8945ms)
+  ✔ qz_contests delete (72.5058ms)
+  ✔ qz_contest_sources insert (67.8316ms)
+  ✔ qz_contest_sources update (71.6455ms)
+  ✔ qz_contest_sources delete (59.2903ms)
+  ✔ qz_questions insert (69.4961ms)
+  ✔ qz_questions update (68.8114ms)
+  ✔ qz_questions delete (60.6221ms)
+  ✔ qz_attempts insert (67.4118ms)
+  ✔ qz_attempts update (60.7676ms)
+  ✔ qz_attempts delete (74.6804ms)
+  ✔ qz_responses insert (522.3892ms)
+  ✔ qz_responses update (75.8496ms)
+  ✔ qz_responses delete (64.1091ms)
+✔ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501) (1967.2888ms)
+▶ 프로필 읽기
+  ✔ 응시자는 자기 프로필 1행만 읽는다 (295.1182ms)
+  ✔ 프로필이 없는 사용자(noRole)는 0행 (374.9199ms)
+✔ 프로필 읽기 (671.8116ms)
+▶ 남의 행 읽기(RLS select 정책)
+  ✔ 그 대회의 출제자(setterA)는 자료·문항·응시·응답을 모두 읽는다 (279.2439ms)
+  ✔ 다른 출제자(setterB)는 아무것도 읽지 못한다 (474.0728ms)
+  ✔ 응시자(playerA)는 자기 응시·응답만 읽고, 정답이 든 문항과 자료는 읽지 못한다 (291.7346ms)
+  ✔ 다른 응시자(playerB)는 남의 응시·응답을 읽지 못한다 (530.8826ms)
+✔ 남의 행 읽기(RLS select 정책) (1577.682ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14829.8184

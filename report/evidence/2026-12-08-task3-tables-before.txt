@@ -1,0 +1,182 @@
+# 생성: 2026-12-08 22:17 (KST)
+# Task 3 마이그레이션 적용 전 npm run test:db 출력(테이블 없음 → 실패가 맞음)
+# git log -1 --oneline: 2897329 chore: Supabase MCP와 Playwright MCP 등록 (브랜치 feat/db-tables, 시험 파일은 아직 커밋 전)
+
+
+> quiz-contest@0.1.0 test:db
+> node --env-file=.env.test --test --test-concurrency=1 "tests/db/**/*.test.ts"
+
+(node:12920) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/tables.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 외부인(로그인 안 함)
+  ✖ 대회 목록(qz_contests)을 읽는다
+  ✖ qz_profiles을 읽으면 오류이거나 0행
+  ✖ qz_contest_sources을 읽으면 오류이거나 0행
+  ✖ qz_questions을 읽으면 오류이거나 0행
+  ✖ qz_attempts을 읽으면 오류이거나 0행
+  ✖ qz_responses을 읽으면 오류이거나 0행
+✖ 외부인(로그인 안 함) (2133.3282ms)
+▶ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501)
+  ✖ qz_profiles insert
+  ✖ qz_profiles update
+  ✖ qz_profiles delete
+  ✖ qz_contests insert
+  ✖ qz_contests update
+  ✖ qz_contests delete
+  ✖ qz_contest_sources insert
+  ✖ qz_contest_sources update
+  ✖ qz_contest_sources delete
+  ✖ qz_questions insert
+  ✖ qz_questions update
+  ✖ qz_questions delete
+  ✖ qz_attempts insert
+  ✖ qz_attempts update
+  ✖ qz_attempts delete
+  ✖ qz_responses insert
+  ✖ qz_responses update
+  ✖ qz_responses delete
+✖ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501) (1.8252ms)
+▶ 프로필 읽기
+  ✖ 응시자는 자기 프로필 1행만 읽는다
+  ✖ 프로필이 없는 사용자(noRole)는 0행
+✖ 프로필 읽기 (0.1296ms)
+ℹ tests 26
+ℹ suites 3
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 26
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2670.1403
+
+✖ failing tests:
+
+test at tests\db\tables.test.ts:27:3
+✖ 대회 목록(qz_contests)을 읽는다
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:33:5
+✖ qz_profiles을 읽으면 오류이거나 0행
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:33:5
+✖ qz_contest_sources을 읽으면 오류이거나 0행
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:33:5
+✖ qz_questions을 읽으면 오류이거나 0행
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:33:5
+✖ qz_attempts을 읽으면 오류이거나 0행
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:33:5
+✖ qz_responses을 읽으면 오류이거나 0행
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:26:1
+✖ 외부인(로그인 안 함) (2133.3282ms)
+  Error: 프로필 넣기 실패: Could not find the table 'public.qz_profiles' in the schema cache
+      at ensureAccounts (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/setup-accounts.ts:35:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/tables.test.ts:23:3)
+      at async TestHook.run (node:internal/test_runner/test:1454:7)
+
+test at tests\db\tables.test.ts:41:5
+✖ qz_profiles insert
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:46:5
+✖ qz_profiles update
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:51:5
+✖ qz_profiles delete
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:41:5
+✖ qz_contests insert
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:46:5
+✖ qz_contests update
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:51:5
+✖ qz_contests delete
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:41:5
+✖ qz_contest_sources insert
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:46:5
+✖ qz_contest_sources update
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:51:5
+✖ qz_contest_sources delete
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:41:5
+✖ qz_questions insert
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:46:5
+✖ qz_questions update
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:51:5
+✖ qz_questions delete
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:41:5
+✖ qz_attempts insert
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:46:5
+✖ qz_attempts update
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:51:5
+✖ qz_attempts delete
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:41:5
+✖ qz_responses insert
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:46:5
+✖ qz_responses update
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:51:5
+✖ qz_responses delete
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:39:1
+✖ 로그인한 사용자도 테이블에 직접 쓰지 못한다(42501) (1.8252ms)
+  Error: 프로필 넣기 실패: Could not find the table 'public.qz_profiles' in the schema cache
+      at ensureAccounts (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/setup-accounts.ts:35:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/tables.test.ts:23:3)
+      at async TestHook.run (node:internal/test_runner/test:1454:7)
+
+test at tests\db\tables.test.ts:59:3
+✖ 응시자는 자기 프로필 1행만 읽는다
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:66:3
+✖ 프로필이 없는 사용자(noRole)는 0행
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\tables.test.ts:58:1
+✖ 프로필 읽기 (0.1296ms)
+  Error: 프로필 넣기 실패: Could not find the table 'public.qz_profiles' in the schema cache
+      at ensureAccounts (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/setup-accounts.ts:35:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/tables.test.ts:23:3)
+      at async TestHook.run (node:internal/test_runner/test:1454:7)
