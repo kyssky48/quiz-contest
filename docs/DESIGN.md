@@ -2,7 +2,7 @@
 
 # 설계: 공정한 온라인 퀴즈 대회 웹 앱
 
-- 근거: `docs/PRD.md`(커밋 `2d9e836`), `docs/기말 과제 공고 261126.md`(커밋 `6e1244f`, 이하 「공고」)
+- 근거: `docs/PRD.md`(커밋 `2d9e836`), `docs/기말 과제 공고 261126.md`(커밋 `6e1244f`, 이하 「공고」), `docs/기말 과제 공고 보충 261208.md`(이하 「보충」)
 - 요구사항 번호(`R-…`)와 악용 사례 번호(`A-…`)는 PRD의 번호임
 - 「제안」 표시는 사용자 확인 없이 설계자가 정한 것임. 다르게 원하면 고침
 
@@ -247,12 +247,12 @@
 ├ [출제자 구역 — 그 대회 출제자에게만, 시작 전에만 입력 가능]
 │   자료  [source-text            ] [source-save] [ai-draft]
 │   문항  [question-body] [choice-1..4] [question-correct] [criterion] [evidence] [evidence-source] [question-save]
-│   초안 목록: 본문 · 남은 문제(4.4절) · [question-approve] · [수정] · [삭제]
+│   초안 목록: 초안마다 카드 1개 { 본문(글자) · 남은 문제(4.4절) · [question-approve] · [수정] · [삭제] }
 │   승인 목록: 본문 · [승인 취소(question-unapprove)]   (승인 문항 수 n / 5~20)
 │   응시 목록: 이름 · 시작 · 제출 · 지각 · 점수 · [leave-count]
 ├ [응시자 구역 — 응시자에게만]
 │   응시 전 + 진행 중 + 승인 5~20: [start-attempt 응시 시작]
-│   응시 중(미제출): [이어 풀기] (start-attempt 표지 없음)
+│   응시 중(미제출): [이어 풀기] (start-attempt 표지 없음. 제한 시간이나 종료 시각이 지나도 미제출이면 보임)
 │   제출 뒤: my-answers { my-score, my-answer-row × n { my-choice, (공개 뒤) correct-choice } }
 ├ 순위표: leaderboard-row × n { rank · name · score · elapsed }
 └ [result]
@@ -261,6 +261,8 @@
 - 순위표와 내 답안을 대회 화면에 두므로 `leaderboard-link`, `my-answers-link`는 두지 않음(공고 2.6.7·2.6.8항: 화면에 없을 때만 필요)
 - `question-save`는 `source-text`에 바뀐 내용이 있으면 자료도 함께 저장함. 채점 프로그램이 `source-save`를 누르지 않고 문항을 저장해도 근거 검사가 자료를 볼 수 있게 함
 - 저장한 초안은 곧바로 초안 목록에 본문과 함께 보임(R-APP-5). 남은 문제가 있으면 `question-approve`를 누를 수 없게 하고(disabled) 문제를 글로 보여 줌(2.4절)
+- 초안 카드(보충 5번, R-APP-6): 카드 1개(`<article>`)에 그 초안의 본문을 `<p>` 글자로 두고, 같은 카드에 `question-approve`를 둠. 카드 안에 입력 칸이나 다른 초안의 본문을 두지 않음. 「수정」은 카드 밖의 문항 양식에 값을 채움
+- 첫 화면의 대회 목록(보충 2번, R-UI-1): 상태(시작 전·진행 중·끝남)와 상관없이 `qz_contests`의 모든 행을 한 화면에 보임. 조회에 `.limit()`, `.range()`, 쪽 나누기를 쓰지 않음. 정렬은 시작 시각이 늦은 순(새 대회가 위). Supabase Data API의 기본 최대 행 수(Max rows)보다 대회가 많아질 일은 없다고 보지만, 배포 전에 그 설정값을 확인함
 - `question-correct`는 `<select>`(1~4)로 함(제안. 공고는 「넣거나 고름」 둘 다 허용)
 - 시각 표시는 모두 `Intl.DateTimeFormat`에 `timeZone: 'Asia/Seoul'`을 넣어 만듦(서버 시간대와 무관)
 - 금지된 동작의 단추는 숨김(시작 전 응시, 시작 뒤 문항 편집 등). 화면이 오래되어 서버가 거절하면 `result`에 「막힘: …」(R-UI-3)
@@ -268,6 +270,16 @@
 ### 5.3 응시 화면(`/contests/[id]/attempt`)
 
 - 서버 컴포넌트가 `qz_attempt_view`로 문항을 받아 보이는 순서대로 그림. 응시가 없거나 제출했으면 대회 화면으로 돌려보냄
+- **제한 시간이나 종료 시각이 지나도 미제출이면 돌려보내지 않고 문항과 선택지를 그대로 그림**(보충 1번, R-SUB-10). `qz_attempt_view`와 `qz_save_response`는 시각을 검사하지 않고 「자기 응시, 미제출」만 검사함
+- 문항 전체를 한 화면에 그림. 「다음」 단추는 없음(보충 3번). 구조:
+
+```
+<section data-testid="attempt-question">      ← 문항마다 1개, 보이는 순서대로
+  <p>본문</p>
+  <button data-testid="answer-choice">…</button> × 4   ← 반드시 그 문항의 section 안
+</section>
+```
+
 - 선택지는 `<button type="button" data-testid="answer-choice" aria-pressed>`로 함. 누르면 화면에 바로 표시하고, 서버 액션으로 `qz_save_response`를 불러 저장함(새로 고침해도 남음, R-ATT-4. PRD 10장의 열린 항목에 대한 제안)
 - 남은 시간은 서버가 준 「마감 시각」과 「서버 시각」의 차로 계산해 보여 줌. 브라우저 시계는 쓰지 않음(A-29)
 - **자동 제출은 하지 않음.** 5분이 지나면 「제한 시간이 지났습니다. 지금 내면 지각(0점)으로 기록됩니다」를 보이고 제출 단추는 그대로 둠
@@ -342,8 +354,8 @@ lib/
 middleware.ts             로그인 세션 갱신
 supabase/migrations/      DB 변경 SQL(시각이 붙은 파일)
 db/schema.sql             마감 판 DB 정의(공고 2.7.2항)
-tests/unit/               순수 함수 시험(Vitest)
-tests/db/                 DB 규칙·악용 사례 시험(Vitest + supabase-js, publishable 키)
+tests/unit/               순수 함수 시험(node:test)
+tests/db/                 DB 규칙·악용 사례 시험(node:test + supabase-js, publishable 키)
 tests/e2e/                화면 흐름 시험(Playwright)
 docs/                     PRD, DESIGN, PLAN, TEST-PLAN
 .claude/agents/           역할별 서브에이전트(리뷰어 등)
@@ -393,7 +405,7 @@ CLAUDE.md, README.md
 - AI 초안의 근거 출처는 비워 두고 출제자가 채움(5.6절)
 
 **구현하면서 정할 것**
-- Next.js, `@supabase/ssr`, Vitest, Playwright의 판(Context7로 최신 문서 확인)
+- Next.js, `@supabase/ssr`, Playwright의 판(2026-12-08 확정: CLAUDE.md「판」). 시험 도구는 Vitest 대신 `node:test`(CLAUDE.md「Windows 주의」)
 - 화면의 꾸밈새(색, 배치)
 
 **사용자에게 받을 것**

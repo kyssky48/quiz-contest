@@ -8,9 +8,9 @@
 
 **Architecture:** Next.js 서버가 publishable 키와 로그인한 사용자의 토큰으로 Supabase에 접속한다. 모든 `qz_` 테이블은 RLS를 켜고 쓰기 권한을 회수하며, 쓰기와 교차 역할 읽기는 규칙을 검사하는 `security definer` DB 함수로만 한다. AI 초안은 서버 액션이 오픈라우터를 부른다.
 
-**Tech Stack:** Next.js(App Router, TypeScript), `@supabase/ssr`, `@supabase/supabase-js`, Supabase(Postgres, Auth), Vitest, Playwright, Vercel, 오픈라우터
+**Tech Stack:** Next.js(App Router, TypeScript), `@supabase/ssr`, `@supabase/supabase-js`, Supabase(Postgres, Auth), node:test(Node 내장), Playwright, Vercel, 오픈라우터
 
-**Spec:** `docs/DESIGN.md`(커밋 `37845d8`), `docs/PRD.md`(커밋 `2d9e836`), 공고 `docs/기말 과제 공고 261126.md`(커밋 `6e1244f`)
+**Spec:** `docs/기말 과제 공고 보충 261208.md`(보충 1~6번), `docs/DESIGN.md`(커밋 `37845d8`), `docs/PRD.md`(커밋 `2d9e836`), 공고 `docs/기말 과제 공고 261126.md`(커밋 `6e1244f`)
 
 ## Global Constraints
 
@@ -27,6 +27,7 @@
 - 커밋과 푸시는 사용자 승인 뒤에 한다. `main`에는 작업 브랜치를 합쳐서만 올린다
 - 문항, 계정, 캡처에 실제 사람의 이름이나 학번을 쓰지 않는다(시험 계정은 「시험출제자A」 등)
 - Supabase MCP로 DB를 바꾸는 단계는 승인 창의 SQL을 사용자가 읽고 승인한다(강의 8.4.2.2목). 거절 확인은 MCP가 아니라 publishable 키 요청으로 한다
+- **시험 도구 변경(2026-12-08, Task 1에서 확인)**: 이 PC의 스마트 앱 컨트롤이 Vitest의 네이티브 번들러(rolldown)를 막아, 단위·DB 시험은 Node 내장 `node:test`와 `node:assert/strict`로 쓴다. 아래 시험 코드의 `expect` 표기는 그대로 옮겨 쓴다: `toBe`→`assert.equal`, `toEqual`→`assert.deepEqual`, `toMatch`→`assert.match`, `toThrow`→`assert.throws`, `toHaveLength(n)`→`assert.equal(x.length, n)`, `vi.fn()`→`mock.fn()`(`node:test`). `lib/`와 `tests/`는 `.ts` 확장자를 붙인 상대 경로로 import한다
 
 ## Review Focus
 
@@ -90,16 +91,16 @@
 
 **Files:**
 - Create: `package.json` 등 Next.js 기본 파일(`create-next-app`, TypeScript, App Router, ESLint, `src/` 없음, import 별칭 `@/*`)
-- Create: `vitest.config.ts`, `playwright.config.ts`, `.env.example`, `CLAUDE.md`, `README.md`(뼈대)
+- Create: `scripts/next-local.mjs`, `playwright.config.ts`, `.env.example`, `CLAUDE.md`, `README.md`(뼈대)
 - Create: `lib/env.ts`, `lib/submitter.ts`, `components/Footer.tsx`
 - Modify: `app/layout.tsx`, `app/page.tsx`(기본 내용 지움)
 - Test: `tests/unit/env.test.ts`
 
 **Interfaces:**
 - Produces: `buildShaLabel(sha: string | undefined): string`, `SUBMITTER: string`, `<Footer />`
-- Produces: npm 스크립트 `test:unit`(vitest run tests/unit), `test:db`(vitest run tests/db), `test:e2e`(playwright test)
+- Produces: npm 스크립트 `test:unit`(node --test tests/unit), `test:db`(node --env-file=.env.test --test --test-concurrency=1 tests/db), `test:e2e`(playwright test)
 
-- [ ] **Step 1:** Context7로 Next.js, `@supabase/ssr`, Vitest, Playwright 최신 설치 문서를 확인하고, 쓸 판을 `CLAUDE.md`에 적는다
+- [x] **Step 1:** (실제로는 이 세션에 Context7 MCP가 없어 `npm view`로 최신 판을 확인함) Next.js, `@supabase/ssr`, Playwright 최신 설치 문서를 확인하고, 쓸 판을 `CLAUDE.md`에 적는다
 - [ ] **Step 2:** 빈 폴더가 아니므로 임시 폴더에 `create-next-app`을 만든 뒤 파일을 옮긴다(`docs/`, `.gitignore` 보존). `npm run build`가 성공하는지 확인
 - [ ] **Step 3: 실패하는 시험 작성** `tests/unit/env.test.ts`
 
@@ -121,7 +122,7 @@ expect(buildShaLabel('')).toBe('local');
 
 **Files:**
 - Create: `.claude/agents/security-reviewer.md` — PRD 7장 A-01~A-32와 DESIGN 4.2·4.3절을 기준으로 마이그레이션 SQL과 서버 액션을 읽고, 막지 못한 요청을 「번호, 파일:줄, 재현 요청」 형식으로 보고. 코드를 고치지 않음(도구: Read, Grep, Glob)
-- Create: `.claude/agents/testid-checker.md` — 화면 코드에서 공고 2.6절 표지의 철자, 위치(첫 화면, 대회 화면), `my-answer-row` 안 금지 낱말을 점검(도구: Read, Grep, Glob)
+- Create: `.claude/agents/testid-checker.md` — 화면 코드에서 공고 2.6절 표지의 철자, 위치(첫 화면, 대회 화면), `my-answer-row` 안 금지 낱말, 보충 3번(`answer-choice`가 `attempt-question` 안)과 보충 5번(초안 카드에 본문 글자와 `question-approve`만)을 점검(도구: Read, Grep, Glob)
 - Create: `.claude/skills/rls-probe/SKILL.md` — 「publishable 키로 거절 확인」 절차: `npm run test:db` 실행, 실패 항목을 A 번호와 함께 표로 정리, 원문 출력 보존(보고서 증거용)
 - Create: `.claude/commands/check-testids.md` — 공고 2.6.11항 점검 코드를 Playwright MCP로 지정한 화면에서 실행하고 ①②줄을 그대로 보여 주는 명령
 
@@ -136,7 +137,7 @@ expect(buildShaLabel('')).toBe('local');
 **Files:**
 - Create: `supabase/migrations/<시각>_qz_tables.sql`
 - Create: `tests/db/helpers.ts`, `tests/db/setup-accounts.ts`, `tests/db/tables.test.ts`
-- Modify: `vitest.config.ts`(tests/db는 순차 실행, 제한 시간 30초, `.env.test` 읽기)
+- Modify: `package.json`의 `test:db`(순차 실행, `.env.test` 읽기는 이미 Task 1에서 정함)
 
 **Interfaces:**
 - Produces(`tests/db/helpers.ts`):
@@ -272,6 +273,7 @@ test('응시자는 남의 프로필을 읽지 못한다', async () => { /* playe
 | 다른 대회 문항 id, 선택 0, 5로 save | `QZ_INVALID` (A-22) |
 | `ageAttempt(299)` 뒤 제출 | `status = 'submitted'` (Review Focus 2) |
 | `ageAttempt(301)` 뒤 제출 | `status = 'late'`, `score = 0` (A-11·29) |
+| `ageAttempt(315)`, admin으로 `ends_at`도 과거로 옮긴 뒤 `qz_attempt_view` → `qz_save_response` → 제출 | 문항 그대로 보이고 저장 성공, `status = 'late'` (보충 1번, R-SUB-10) |
 | 응시 시작 뒤 admin으로 `ends_at`을 1분 전으로 옮기고 바로 제출 | `status = 'submitted'` (R-SUB-5) |
 | 제출 뒤 다시 제출, save | `QZ_SUBMITTED` (A-09·10) |
 | playerA가 `qz_attempts`를 update(score)·delete | 42501 (A-08·12) |
@@ -367,8 +369,8 @@ expect(() => parseKstInput('12/15 09:00')).toThrow(/QZ_INVALID/);
 expect(formatKst('2026-12-15T00:00:00Z')).toBe('2026-12-15 09:00');
 ```
 
-- [ ] **Step 2:** FAIL → **Step 3:** 구현. 시험은 `TZ=UTC`와 `TZ=Asia/Seoul` 두 번 돌려 결과가 같아야 함(`vitest.config.ts`에서 `process.env.TZ` 바꿔 두 프로젝트로 실행) → **Step 4:** PASS
-- [ ] **Step 5:** 첫 화면: 대회 목록(시작 시각 순, 각 행 `contest-link`), 로그아웃 상태면 로그인 칸과 `login-github`, 출제자면 `contest-new` 링크. `/contests/new`: `contest-title`, `contest-starts`(`datetime-local`), `contest-ends`, `contest-save`. 저장 성공 → 대회 화면으로 이동, 실패 → `result`에 「막힘」
+- [ ] **Step 2:** FAIL → **Step 3:** 구현. 시험은 `TZ=UTC`와 `TZ=Asia/Seoul` 두 번 돌려 결과가 같아야 함(`TZ=UTC npm run test:unit`과 `TZ=Asia/Seoul npm run test:unit`) → **Step 4:** PASS
+- [ ] **Step 5:** 첫 화면: 대회 목록(시작 시각이 늦은 순, 각 행 `contest-link`. 시작 전·진행 중·끝난 대회 모두, `.limit()`·쪽 나누기·「더 보기」 없음, 보충 2번), 로그아웃 상태면 로그인 칸과 `login-github`, 출제자면 `contest-new` 링크. `/contests/new`: `contest-title`, `contest-starts`(`datetime-local`), `contest-ends`, `contest-save`. 저장 성공 → 대회 화면으로 이동, 실패 → `result`에 「막힘」
 - [ ] **Step 6:** 로컬에서 제목 빈칸, 종료가 시작보다 앞, 과거 시작으로 저장해 각각 「막힘」이 나오는지 확인(Review Focus 5). 제목을 `<img src=x onerror=alert(1)>`로 저장해 목록과 대회 화면에 글자 그대로 보이고 경고 창이 뜨지 않는지 확인(A-25)
 - [ ] **Step 7:** 모든 화면 위쪽에 「첫 화면으로」 링크(R-UI-6)를 `app/layout.tsx`에 둠
 - [ ] **Step 8: 커밋** `feat: 첫 화면과 대회 개최`
@@ -383,7 +385,7 @@ expect(formatKst('2026-12-15T00:00:00Z')).toBe('2026-12-15 09:00');
 - Produces: 서버 액션 `saveSource(prev, fd)`, `saveQuestion(prev, fd)`(`source-text` 값이 있으면 `qz_save_source`를 먼저 부름), `approveQuestion(prev, fd)`, `unapproveQuestion(prev, fd)`, `deleteQuestion(prev, fd)`. 수정은 초안의 「수정」 단추가 `QuestionForm`에 그 값을 채우고 숨은 칸 `question_id`를 둠
 
 - [ ] **Step 1:** 화면 구성은 DESIGN 5.2절. 모든 방문자에게 대회 머리(이름, 시작·종료 시각을 `formatKst`로, 상태: 시작 전/진행 중/종료, R-CON-6)를 보임. `question-correct`는 `<select>`(1~4). 초안마다 남은 문제를 한국어로 보이고, 문제가 있으면 `question-approve`를 `disabled`. 승인한 문항에는 `question-approve` 없이 `question-unapprove`. 시작 뒤에는 입력 칸과 단추를 숨기고 「대회가 시작되어 고칠 수 없습니다」를 보임. 응시 목록은 행마다 `<td data-testid="leave-count">`
-- [ ] **Step 2:** 로컬에서 시험출제자A로 채점 순서(양식 1개 채움 → `question-save` → 그 본문이 보이는 초안의 `question-approve`)를 Playwright MCP로 따라가 승인됨을 확인. 자료 없이 저장한 문항은 승인 단추가 막히는지 확인
+- [ ] **Step 2:** 초안 카드는 `<article>` 1개에 본문 `<p>`(글자)와 `question-approve`만 함께 두고, 카드 안에 입력 칸이나 다른 초안의 본문을 두지 않음(보충 5번, R-APP-6). 로컬에서 시험출제자A로 채점 순서(양식 1개 채움 → `question-save` → 그 본문이 보이는 초안의 `question-approve`)를 Playwright MCP로 따라가 승인됨을 확인. 자료 없이 저장한 문항은 승인 단추가 막히는지 확인
 - [ ] **Step 3:** `testid-checker` 에이전트로 이 화면 검토
 - [ ] **Step 4: 커밋** `feat: 대회 화면 출제자 구역`
 
@@ -438,7 +440,7 @@ expect(f).toHaveBeenCalledTimes(2);
 
 - [ ] **Step 2:** FAIL → **Step 3:** 구현 → **Step 4:** PASS
 - [ ] **Step 5:** 대회 화면 응시자 구역: 조건(진행 중, 승인 5~20, 응시 없음)일 때만 `start-attempt`. 진행 중 응시가 있으면 표지 없는 「이어 풀기」 링크. 제출 뒤 `my-answers`(`my-score`, 행마다 `my-answer-row` 안에 `my-choice`, 공개 뒤에만 `correct-choice`). 공개 전 행에는 「정답」, 「오답」, 「맞음」, 「틀림」, ✓를 쓰지 않음. 순위표 `leaderboard-row` 안 `rank`, `name`, `score`, `elapsed`는 숫자만. 순위표는 모든 방문자에게 보임
-- [ ] **Step 6:** 응시 화면은 DESIGN 5.3절. 남은 시간은 `deadline_at - server_now`를 기준으로 셈. 5분이 지나도 `submit-answers`는 그대로. 결과 `제출: 점수 n` / `지각: …`
+- [ ] **Step 6:** 응시 화면은 DESIGN 5.3절. 문항 전체를 한 화면에, `answer-choice` 4개는 그 문항의 `attempt-question` 요소 안에(보충 3번). 제한 시간·종료 시각이 지나도 미제출이면 대회 화면으로 돌려보내지 않고 문항을 그대로 그림(보충 1번). 남은 시간은 `deadline_at - server_now`를 기준으로 셈. 5분이 지나도 `submit-answers`는 그대로. 결과 `제출: 점수 n` / `지각: …`
 - [ ] **Step 7:** 로컬에서 시험응시자A로 응시 → 새로 고침해 같은 순서와 고른 답 유지 → 다른 탭 갔다 오기(횟수 1) → 제출 → 대회 화면의 내 답안과 순위표 확인. 외부인 창으로 첫 화면 → 대회 링크 → 순위표 확인
 - [ ] **Step 8: 커밋** `feat: 응시, 내 답안, 순위표`
 
@@ -448,8 +450,8 @@ expect(f).toHaveBeenCalledTimes(2);
 - Create: `tests/e2e/grader-flow.spec.ts`, `tests/e2e/testids.ts`(공고 2.6.11항 점검 코드를 함수로)
 - Modify: `playwright.config.ts`(`BASE_URL` 환경 변수, 없으면 `http://localhost:3000`)
 
-- [ ] **Step 1:** 시험 작성 — 시험출제자A 로그인 → 대회 개최(시작 2분 뒤, 길이 10분) → 자료 저장 → 문항 5개 저장·승인 → 시작까지 대기 → 시험응시자A 응시·제출 → `result` 「제출」 → 내 답안 → 순위표 → 외부인으로 순위표. 화면마다 `testids.ts` 결과의 ② 줄이 「없음」
-- [ ] **Step 2:** 지각 시험(별도, `test.slow()`): 응시 뒤 5분 10초 기다려 제출 → 「지각」, 순위표에 없음
+- [ ] **Step 1:** 시험 작성 — 시험출제자A 로그인 → 대회 개최(시작 2분 뒤, 길이 10분) → 자료 저장 → 문항 5개 저장·승인 → 시작까지 대기 → 시험응시자A 응시·제출 → `result` 「제출」 → 내 답안 → 순위표 → 외부인으로 순위표. 화면마다 `testids.ts` 결과의 ② 줄이 「없음」. 승인은 「본문 글자를 가진 `article`」을 찾아 그 안의 `question-approve`를 누름(보충 5번). 첫 화면의 `contest-link` 수가 admin으로 센 `qz_contests` 행 수와 같은지 확인(끝난 대회 포함, 보충 2번)
+- [ ] **Step 2:** 지각 시험(별도, `test.slow()`): 응시 뒤 315초 기다림 → 응시 화면을 **다시 열어**(새로 고침) 문항·선택지가 남아 있는지 확인 → 답을 고르고 제출 → 「지각」(보충 1번). 같은 시험에서 `answer-choice`가 모두 어떤 `attempt-question` 안에 있는지 `locator('[data-testid=attempt-question] [data-testid=answer-choice]')` 수 = 문항 수 × 4로 확인(보충 3번), 순위표에 없음
 - [ ] **Step 3:** `npm run test:e2e` → PASS(로컬)
 - [ ] **Step 4: 커밋** `test: 채점 순서 화면 시험`
 
@@ -484,4 +486,4 @@ expect(f).toHaveBeenCalledTimes(2);
 - [ ] **Step 1:** Supabase MCP로 테이블, 제약, 정책, 함수, 권한을 SQL로 내보내 `db/schema.sql` 작성 → 커밋
 - [ ] **Step 2:** `git status`가 깨끗한지 확인 → `git tag final` → `git push origin main --tags`
 - [ ] **Step 3:** 공고 4.1절 4번 ④~⑤로 zip 만들기(`git clone . ../제출용`, `tar -a -c -f`), `tar -tf ... | Select-String '.git/HEAD'`로 `.git` 확인
-- [ ] **Step 4:** 마감 뒤에는 아무것도 바꾸지 않음. 12/15 08:00 전에 저장소 공개 전환, 채점 기간 DB 일시정지 여부 확인(사용자)
+- [ ] **Step 4:** 마감 뒤에는 아무것도 바꾸지 않음. 특히 「앱 코드」(보충 6번: `*.md`, 맨 위 `docs/`·`report/`·`.claude/`·`tests/`, `*.test.*`·`*.spec.*` 밖의 모든 파일. `package.json`, 잠금 파일, 설정 파일, `db/schema.sql`, `public/` 포함)는 마감 전에 확정함. 12/15 08:00 전에 저장소 공개 전환, 채점 기간 DB 일시정지 여부 확인(사용자)
