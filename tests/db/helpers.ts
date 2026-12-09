@@ -164,6 +164,26 @@ export async function addApprovedQuestions(owner: TestUser, contestId: string, n
   return ids;
 }
 
+/** DB의 지금 시각(qz_contest_overview의 server_now). 시험 PC 시계와 DB 시계가 어긋나도 경계 시험이 흔들리지 않게 쓴다 */
+export async function serverNow(contestId: string): Promise<Date> {
+  const { data, error } = await anon().rpc('qz_contest_overview', { p_contest_id: contestId });
+  if (error) throw new Error(`준비: 서버 시각 조회 실패 ${error.message}`);
+  return new Date((data as { server_now: string }).server_now);
+}
+
+/** 준비 단계: 응시를 시작한 지 seconds초가 지난 것으로 만든다(secret 키로 started_at = 서버 시각 - seconds) */
+export async function ageAttempt(attemptId: string, seconds: number): Promise<void> {
+  const a = admin();
+  const { data, error } = await a.from('qz_attempts').select('contest_id').eq('id', attemptId).single();
+  if (error) throw new Error(`준비: 응시 조회 실패 ${error.message}`);
+  const now = await serverNow(data.contest_id as string);
+  const { error: e2 } = await a
+    .from('qz_attempts')
+    .update({ started_at: new Date(now.getTime() - seconds * 1000).toISOString() })
+    .eq('id', attemptId);
+  if (e2) throw new Error(`준비: started_at 옮기기 실패 ${e2.message}`);
+}
+
 /** DB 함수가 'QZ_<코드>: 설명'으로 거절했는지 확인한다 */
 export async function expectQzError(
   p: PromiseLike<{ error: { code?: string; message: string } | null; data?: unknown }>,

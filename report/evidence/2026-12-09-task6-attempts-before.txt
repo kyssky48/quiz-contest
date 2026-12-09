@@ -1,0 +1,361 @@
+# 생성: 2026-12-09 21:43 (KST)
+# Task 6 응시 함수 마이그레이션 적용 전 attempts.test.ts 출력(함수 없음 → 실패가 맞음)
+# git log -1 --oneline: a95503e feat(db): 문항 저장과 승인 조건 검사 (브랜치 feat/db-attempts, 시험 파일은 아직 커밋 전)
+
+(node:3440) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 응시 시작(R-ATT-2·3, A-12~15)
+  ✖ 시작 전 대회는 QZ_NOT_OPEN(A-13) (1827.6451ms)
+  ✖ 종료 시각이 지난 대회는 QZ_NOT_OPEN(A-13) (1416.8587ms)
+  ✖ 승인 문항 4개(승인 취소한 문항은 세지 않음)는 QZ_QUESTION_COUNT(A-14) (1054.9333ms)
+  ✖ 승인 문항 21개는 QZ_QUESTION_COUNT, 하나를 승인 취소해 20개가 되면 시작된다(A-14) (6139.345ms)
+  ✖ 출제자(자기 대회·남의 대회)와 역할 없는 사용자는 QZ_ROLE(A-15) (918.6601ms)
+  ✖ 없는 대회는 QZ_NOT_FOUND (76.0385ms)
+  ✖ 같은 응시자가 동시에 두 번 시작하면 하나만 성공하고 응시 행은 1개(A-12) (883.2435ms)
+  ✖ 응시 행: 승인 문항을 모두 담은 순서, 문항마다 [1,2,3,4]를 섞은 선택지 순서, 서버가 정한 시작 시각 (1002.7049ms)
+✖ 응시 시작(R-ATT-2·3, A-12~15) (17979.0798ms)
+▶ 응시 화면(qz_attempt_view, R-ATT-4·5·7·8, A-02·04·31)
+  ✖ 정해진 키만 돌려주고, 응답 어디에도 정답(correct) 글자가 없다(A-02)
+  ✖ 문항은 저장한 순서대로, 선택지는 섞은 순서대로 섞기 전 번호(no)와 함께 나오고, 다시 불러도 같다(R-ATT-5)
+  ✖ 응시자마다 순서를 따로 섞는다(세 응시의 문항·선택지 순서가 모두 같을 확률은 무시할 만큼 작음)
+  ✖ 남의 응시는 다른 응시자도 그 대회의 출제자도 볼 수 없다(QZ_NOT_OWNER), 없는 응시는 QZ_NOT_FOUND(A-04)
+  ✖ 응시를 시작하지 않은 응시자는 문항을 읽을 수 없다(A-31)
+✖ 응시 화면(qz_attempt_view, R-ATT-4·5·7·8, A-02·04·31) (892.1234ms)
+▶ 응답 저장(qz_save_response, R-ATT-4, R-SUB-9, A-22)
+  ✖ 고른 답이 저장되어 다시 불러도 남고, 다시 고르면 바뀐다(R-ATT-4)
+  ✖ 다른 대회의 문항, 같은 대회의 승인 안 된 문항, 없는 문항, 선택 0·5·null은 QZ_INVALID(A-22)
+  ✖ 남의 응시에 답을 저장할 수 없다(QZ_NOT_OWNER), 없는 응시는 QZ_NOT_FOUND
+✖ 응답 저장(qz_save_response, R-ATT-4, R-SUB-9, A-22) (970.7264ms)
+▶ 제출과 채점(qz_submit_attempt, R-SUB-1~10, A-08~11·22·29)
+  ✖ 시작 뒤 299초에 내면 제출, 점수는 맞힌 수(Review Focus 2) (870.3944ms)
+  ✖ 시작 뒤 301초에 내면 지각, 모두 맞혀도 0점이고 답은 접수된다(A-11·29, R-SUB-4) (834.6794ms)
+  ✖ 제한 시간과 종료 시각이 모두 지난 뒤에도 문항이 보이고 답을 저장할 수 있으며, 제출은 지각(보충 1번, R-SUB-10) (831.3279ms)
+  ✖ 종료 시각 전에 시작했으면 종료 시각이 지나도 제한 시간 안의 제출은 정상(R-SUB-5) (860.9054ms)
+  ✖ 미리 저장한 답도 채점에 들어가고, 제출 답안이 미리 저장한 답을 덮어쓴다 (835.3967ms)
+  ✖ qz_attempt_view가 준 선택지 번호(no)로 답하면 섞기 전 번호로 채점된다(R-SUB-9) (839.4513ms)
+  ✖ 틀린 형식의 답안은 QZ_INVALID이고 아무것도 저장되지 않는다(A-22) (886.5137ms)
+  ✖ 제출 뒤에는 다시 제출, 답 저장, 이탈 기록 모두 QZ_SUBMITTED이고 답안과 제출 시각이 그대로다(A-09·10) (881.7754ms)
+  ✖ 같은 응시를 동시에 두 번 제출하면 하나만 성공한다(A-10) (942.642ms)
+  ✖ 남의 응시는 제출할 수 없다(QZ_NOT_OWNER), 없는 응시는 QZ_NOT_FOUND (877.6234ms)
+  ✖ 응시자는 응시·응답 테이블을 직접 넣거나 고치거나 지울 수 없다(42501, A-08·11·12) (889.0775ms)
+✖ 제출과 채점(qz_submit_attempt, R-SUB-1~10, A-08~11·22·29) (9552.6705ms)
+▶ 화면 이탈 기록(qz_record_leave, R-LEAVE-1, A-23)
+  ✖ 부를 때마다 1씩 늘어난 값을 돌려주고, 남은 늘리지 못한다 (861.0534ms)
+✖ 화면 이탈 기록(qz_record_leave, R-LEAVE-1, A-23) (862.1895ms)
+▶ 외부인
+  ✖ 응시 함수 5개 모두 부를 수 없다(42501) (918.7802ms)
+✖ 외부인 (919.7468ms)
+ℹ tests 29
+ℹ suites 6
+ℹ pass 0
+ℹ fail 21
+ℹ cancelled 8
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32753.7717
+
+✖ failing tests:
+
+test at tests\db\attempts.test.ts:114:3
+✖ 시작 전 대회는 QZ_NOT_OPEN(A-13) (1827.6451ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_NOT_OPEN): PGRST202 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:194:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:117:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\attempts.test.ts:120:3
+✖ 종료 시각이 지난 대회는 QZ_NOT_OPEN(A-13) (1416.8587ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_NOT_OPEN): PGRST202 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:194:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:123:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\attempts.test.ts:126:3
+✖ 승인 문항 4개(승인 취소한 문항은 세지 않음)는 QZ_QUESTION_COUNT(A-14) (1054.9333ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_QUESTION_COUNT): PGRST202 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:194:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:132:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\attempts.test.ts:135:3
+✖ 승인 문항 21개는 QZ_QUESTION_COUNT, 하나를 승인 취소해 20개가 되면 시작된다(A-14) (6139.345ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_QUESTION_COUNT): PGRST202 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:194:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:144:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\attempts.test.ts:151:3
+✖ 출제자(자기 대회·남의 대회)와 역할 없는 사용자는 QZ_ROLE(A-15) (918.6601ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_ROLE): PGRST202 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:194:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:154:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\attempts.test.ts:158:3
+✖ 없는 대회는 QZ_NOT_FOUND (76.0385ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_NOT_FOUND): PGRST202 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:194:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:159:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\attempts.test.ts:162:3
+✖ 같은 응시자가 동시에 두 번 시작하면 하나만 성공하고 응시 행은 1개(A-12) (883.2435ms)
+  AssertionError [ERR_ASSERTION]: [{"success":false,"error":{"code":"PGRST202","details":"Searched for the function public.qz_start_attempt with parameter p_contest_id or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.","hint":null,"message":"Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache"},"data":null,"count":null,"status":404,"statusText":""},{"success":false,"error":{"code":"PGRST202","details":"Searched for the function public.qz_start_attempt with parameter p_contest_id or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.","hint":null,"message":"Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache"},"data":null,"count":null,"status":404,"statusText":""}]
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:171:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\attempts.test.ts:184:3
+✖ 응시 행: 승인 문항을 모두 담은 순서, 문항마다 [1,2,3,4]를 섞은 선택지 순서, 서버가 정한 시작 시각 (1002.7049ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:187:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:211:3
+✖ 정해진 키만 돌려주고, 응답 어디에도 정답(correct) 글자가 없다(A-02)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\attempts.test.ts:229:3
+✖ 문항은 저장한 순서대로, 선택지는 섞은 순서대로 섞기 전 번호(no)와 함께 나오고, 다시 불러도 같다(R-ATT-5)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\attempts.test.ts:245:3
+✖ 응시자마다 순서를 따로 섞는다(세 응시의 문항·선택지 순서가 모두 같을 확률은 무시할 만큼 작음)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\attempts.test.ts:255:3
+✖ 남의 응시는 다른 응시자도 그 대회의 출제자도 볼 수 없다(QZ_NOT_OWNER), 없는 응시는 QZ_NOT_FOUND(A-04)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\attempts.test.ts:262:3
+✖ 응시를 시작하지 않은 응시자는 문항을 읽을 수 없다(A-31)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\attempts.test.ts:202:1
+✖ 응시 화면(qz_attempt_view, R-ATT-4·5·7·8, A-02·04·31) (892.1234ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async SuiteContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:208:17)
+      at async TestHook.run (node:internal/test_runner/test:1454:7)
+      at async Suite.runHook (node:internal/test_runner/test:1334:9)
+      at async Suite.run (node:internal/test_runner/test:1944:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:298:3
+✖ 고른 답이 저장되어 다시 불러도 남고, 다시 고르면 바뀐다(R-ATT-4)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\attempts.test.ts:309:3
+✖ 다른 대회의 문항, 같은 대회의 승인 안 된 문항, 없는 문항, 선택 0·5·null은 QZ_INVALID(A-22)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\attempts.test.ts:328:3
+✖ 남의 응시에 답을 저장할 수 없다(QZ_NOT_OWNER), 없는 응시는 QZ_NOT_FOUND
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\attempts.test.ts:270:1
+✖ 응답 저장(qz_save_response, R-ATT-4, R-SUB-9, A-22) (970.7264ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async SuiteContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:294:17)
+      at async TestHook.run (node:internal/test_runner/test:1454:7)
+      at async Suite.runHook (node:internal/test_runner/test:1334:9)
+      at async Suite.run (node:internal/test_runner/test:1944:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:341:3
+✖ 시작 뒤 299초에 내면 제출, 점수는 맞힌 수(Review Focus 2) (870.3944ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:343:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:359:3
+✖ 시작 뒤 301초에 내면 지각, 모두 맞혀도 0점이고 답은 접수된다(A-11·29, R-SUB-4) (834.6794ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:361:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:372:3
+✖ 제한 시간과 종료 시각이 모두 지난 뒤에도 문항이 보이고 답을 저장할 수 있으며, 제출은 지각(보충 1번, R-SUB-10) (831.3279ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:374:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:388:3
+✖ 종료 시각 전에 시작했으면 종료 시각이 지나도 제한 시간 안의 제출은 정상(R-SUB-5) (860.9054ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:390:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:397:3
+✖ 미리 저장한 답도 채점에 들어가고, 제출 답안이 미리 저장한 답을 덮어쓴다 (835.3967ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:399:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:413:3
+✖ qz_attempt_view가 준 선택지 번호(no)로 답하면 섞기 전 번호로 채점된다(R-SUB-9) (839.4513ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:415:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:427:3
+✖ 틀린 형식의 답안은 QZ_INVALID이고 아무것도 저장되지 않는다(A-22) (886.5137ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:429:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:448:3
+✖ 제출 뒤에는 다시 제출, 답 저장, 이탈 기록 모두 QZ_SUBMITTED이고 답안과 제출 시각이 그대로다(A-09·10) (881.7754ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:450:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:469:3
+✖ 같은 응시를 동시에 두 번 제출하면 하나만 성공한다(A-10) (942.642ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:471:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:485:3
+✖ 남의 응시는 제출할 수 없다(QZ_NOT_OWNER), 없는 응시는 QZ_NOT_FOUND (877.6234ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:487:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:495:3
+✖ 응시자는 응시·응답 테이블을 직접 넣거나 고치거나 지울 수 없다(42501, A-08·11·12) (889.0775ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:497:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:512:3
+✖ 부를 때마다 1씩 늘어난 값을 돌려주고, 남은 늘리지 못한다 (861.0534ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:514:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\attempts.test.ts:531:3
+✖ 응시 함수 5개 모두 부를 수 없다(42501) (918.7802ms)
+  Error: 준비: 응시 시작 실패 Could not find the function public.qz_start_attempt(p_contest_id) in the schema cache
+      at start (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/attempts.test.ts:533:23)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)

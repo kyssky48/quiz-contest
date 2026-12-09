@@ -1,0 +1,48 @@
+# 생성: 2026-12-09 21:48 (KST)
+# Task 6 적용 뒤 함수별 실행 권한. Supabase MCP execute_sql 조회 결과(관리자 권한 조회라 「막힌다」의 증거가 아니라 설정 확인용)
+# 「막힌다」의 증거는 같은 날 2026-12-09-task6-attempts-after.txt의 publishable 키 시험(42501, QZ_NOT_OWNER 등)
+# 적용된 마이그레이션: 20261208131852_qz_tables, 20261208133326_qz_tables_constraints,
+#                    20261208135311_qz_contest_functions, 20261209011542_qz_contest_functions_hardening,
+#                    20261209014256_qz_question_functions, 20261209020334_qz_question_functions_hardening,
+#                    20261209124613_qz_attempt_functions
+#
+# 조회한 SQL:
+# select n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as fn,
+#   p.prosecdef as secdef,
+#   has_function_privilege('anon', p.oid, 'execute') as anon,
+#   has_function_privilege('authenticated', p.oid, 'execute') as authenticated
+# from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+# where n.nspname in ('public','qz_private') order by 1;
+#
+# 표기: timestamptz는 조회 결과의 timestamp with time zone을 줄여 적음. 그 밖의 값은 조회 결과 그대로
+
+fn | secdef | anon | authenticated
+public.qz_approve_question(p_id uuid) | true | false | true
+public.qz_attempt_view(p_attempt_id uuid) | true | false | true
+public.qz_choose_role(p_role text, p_display_name text) | true | false | true
+public.qz_contest_overview(p_contest_id uuid) | true | true | true
+public.qz_create_contest(p_title text, p_starts_at timestamptz, p_ends_at timestamptz) | true | false | true
+public.qz_delete_question(p_id uuid) | true | false | true
+public.qz_question_problems(p_id uuid) | true | false | true
+public.qz_record_leave(p_attempt_id uuid) | true | false | true
+public.qz_save_question(p_contest_id uuid, p_question_id uuid, p_body text, p_choices text[], p_correct integer, p_criterion text, p_evidence text, p_evidence_source text, p_origin text) | true | false | true
+public.qz_save_response(p_attempt_id uuid, p_question_id uuid, p_choice integer) | true | false | true
+public.qz_save_source(p_contest_id uuid, p_text text) | true | false | true
+public.qz_start_attempt(p_contest_id uuid) | true | false | true
+public.qz_submit_attempt(p_attempt_id uuid, p_answers jsonb) | true | false | true
+public.qz_unapprove_question(p_id uuid) | true | false | true
+public.qz_update_contest(p_id uuid, p_title text, p_starts_at timestamptz, p_ends_at timestamptz) | true | false | true
+qz_private.canon(p text) | false | false | false
+qz_private.check_contest_input(p_title text, p_starts_at timestamptz, p_ends_at timestamptz) | false | false | false
+qz_private.has_bidi(p text) | false | false | false
+qz_private.lock_own_attempt(p_attempt_id uuid, p_uid uuid) | false | false | false
+qz_private.lock_own_contest(p_contest_id uuid, p_uid uuid) | false | false | false
+qz_private.question_problems(p_question_id uuid) | false | false | false
+qz_private.require_user() | false | false | false
+qz_private.trim_space(p text) | false | false | false
+
+# ---- 2026-12-09 21:58 (KST) 보강 마이그레이션 20261209125823_qz_attempt_functions_hardening 적용 뒤, 교체한 함수만 다시 조회
+# (같은 SQL에서 인자 목록을 빼고 where p.proname in ('qz_start_attempt','qz_submit_attempt','lock_own_attempt')로 조회)
+public.qz_start_attempt | true | false | true
+public.qz_submit_attempt | true | false | true
+qz_private.lock_own_attempt | false | false | false
