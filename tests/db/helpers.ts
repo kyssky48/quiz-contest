@@ -133,6 +133,37 @@ export async function openNow(contestId: string): Promise<void> {
   if (error) throw new Error(`준비: 대회 시각 옮기기 실패 ${error.message}`);
 }
 
+/**
+ * 출제자 owner가 publishable 키로 자료를 저장하고, 근거가 자료에 있는 문항 n개를 저장·승인한다.
+ * 자료는 「시험 사실 i번은 i입니다.」 문장 n개. 돌려주는 값은 문항 id 목록
+ */
+export async function addApprovedQuestions(owner: TestUser, contestId: string, n: number): Promise<string[]> {
+  const c = await signedIn(owner);
+  const sentences = Array.from({ length: n }, (_, i) => `시험 사실 ${i + 1}번은 ${i + 1}입니다.`);
+  const { error: e1 } = await c.rpc('qz_save_source', { p_contest_id: contestId, p_text: sentences.join('\n') });
+  if (e1) throw new Error(`준비: 자료 저장 실패 ${e1.message}`);
+
+  const ids: string[] = [];
+  for (let i = 0; i < n; i++) {
+    const { data, error } = await c.rpc('qz_save_question', {
+      p_contest_id: contestId,
+      p_question_id: null,
+      p_body: `시험 사실 ${i + 1}번의 값은?`,
+      p_choices: [`${i + 1}`, `${i + 101}`, `${i + 201}`, `${i + 301}`],
+      p_correct: 1,
+      p_criterion: '',
+      p_evidence: sentences[i],
+      p_evidence_source: '시험 자료',
+      p_origin: 'manual',
+    });
+    if (error) throw new Error(`준비: 문항 저장 실패 ${error.message}`);
+    const { error: e2 } = await c.rpc('qz_approve_question', { p_id: data });
+    if (e2) throw new Error(`준비: 문항 승인 실패 ${e2.message}`);
+    ids.push(data as string);
+  }
+  return ids;
+}
+
 /** DB 함수가 'QZ_<코드>: 설명'으로 거절했는지 확인한다 */
 export async function expectQzError(
   p: PromiseLike<{ error: { code?: string; message: string } | null; data?: unknown }>,

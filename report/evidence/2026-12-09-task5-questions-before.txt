@@ -1,0 +1,321 @@
+# 생성: 2026-12-09 10:39 (KST)
+# Task 5 문항 함수 마이그레이션 적용 전 questions.test.ts 출력(함수 없음 → 실패가 맞음)
+# git log -1 --oneline: ffce15a feat(db): 역할 선택과 대회 함수 (브랜치 feat/db-questions, 시험 파일은 아직 커밋 전)
+
+(node:21556) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 승인 조건 검사(R-APP-2, A-19)
+  ✖ 모든 조건을 지키면 문제 없음([])이고 승인된다 (114.1643ms)
+  ✖ (가) 본문에 최상급(「가장」)이 있고 기준이 비면 superlative_without_criterion, 승인은 QZ_PROBLEMS (221.6387ms)
+  ✖ (가) 선택지 하나에만 「최대」가 있어도 같다 (93.7507ms)
+  ✖ (가) 최상급 6낱말 모두 잡고, 기준을 채우면 문제 없음 (103.7014ms)
+  ✖ (나) 근거가 자료와 줄바꿈·공백만 다르면 통과(Review Focus 3) (174.4037ms)
+  ✖ (나) 낱말이 하나라도 다르면 evidence_not_in_source (170.1727ms)
+  ✖ (나) 근거의 %, _는 와일드카드가 아니다 (101.2227ms)
+  ✖ (나) 근거가 비면 evidence_missing만 (102.1711ms)
+  ✖ (나) 자료가 없는 대회는 evidence_not_in_source (204.818ms)
+  ✖ (다) 출처가 공백뿐('   ')이면 evidence_source_missing (87.5075ms)
+  ✖ (라) 앞뒤 공백만 다른 선택지(['1947','1950',' 1947 ','2000'])는 duplicate_choices (101.0616ms)
+  ✖ 어긴 조건이 여럿이면 모두 돌려준다 (113.884ms)
+✖ 승인 조건 검사(R-APP-2, A-19) (6228.0901ms)
+▶ 문항 저장 형식(R-Q-1·2·3)
+  ✖ 정답 번호 5, 0, 선택지 3개·5개는 QZ_INVALID (75.7793ms)
+  ✖ 빈 본문, 보이지 않는 글자뿐인 선택지, 201자 선택지, 잘못된 origin은 QZ_INVALID (102.0149ms)
+  ✖ 저장한 문항은 AI 초안도 승인되지 않은 초안이고, 글 앞뒤 공백은 지워진다 (79.8954ms)
+✖ 문항 저장 형식(R-Q-1·2·3) (450.2654ms)
+▶ 수정과 승인 상태(A-21, R-APP-4)
+  ✖ 승인한 문항을 qz_save_question으로 고치면 다시 초안(approved = false) (69.4413ms)
+  ✖ 이미 승인한 문항을 다시 승인하면 QZ_ALREADY, 승인 취소 뒤에는 다시 승인된다 (101.7845ms)
+  ✖ 다른 대회의 문항 id로 고치면 QZ_NOT_FOUND (330.7566ms)
+  ✖ 없는 문항은 모든 함수가 QZ_NOT_FOUND (91.0474ms)
+  ✖ 삭제하면 문항이 사라진다 (97.2805ms)
+✖ 수정과 승인 상태(A-21, R-APP-4) (990.2025ms)
+▶ 남의 대회와 외부인(A-17·32)
+  ✖ 다른 출제자(setterB)와 응시자(playerA)는 저장·삭제·승인·승인 취소·문제 조회 모두 QZ_NOT_OWNER
+  ✖ 응시자(playerA)는 문항 테이블을 읽어도 0행
+  ✖ 외부인은 문항 함수 5개 모두 부를 수 없다(42501)
+✖ 남의 대회와 외부인(A-17·32) (588.1545ms)
+▶ 시작한 뒤(R-APP-4, A-18)
+  ✖ 저장·고치기·삭제·승인·승인 취소 모두 QZ_STARTED (270.1356ms)
+✖ 시작한 뒤(R-APP-4, A-18) (272.2918ms)
+▶ 자료를 바꾸면(Task 4 보안 검토)
+  ✖ 같은 자료를 다시 저장하면 승인이 그대로이고, 근거가 사라진 문항만 승인이 풀린다 (268.253ms)
+✖ 자료를 바꾸면(Task 4 보안 검토) (270.2489ms)
+▶ 시험 도우미 addApprovedQuestions
+  ✖ 승인 문항 5개를 만든다 (235.0982ms)
+✖ 시험 도우미 addApprovedQuestions (236.762ms)
+ℹ tests 26
+ℹ suites 7
+ℹ pass 0
+ℹ fail 23
+ℹ cancelled 3
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10421.5684
+
+✖ failing tests:
+
+test at tests\db\questions.test.ts:97:3
+✖ 모든 조건을 지키면 문제 없음([])이고 승인된다 (114.1643ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:98:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\db\questions.test.ts:105:3
+✖ (가) 본문에 최상급(「가장」)이 있고 기준이 비면 superlative_without_criterion, 승인은 QZ_PROBLEMS (221.6387ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:106:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:112:3
+✖ (가) 선택지 하나에만 「최대」가 있어도 같다 (93.7507ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:113:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:117:3
+✖ (가) 최상급 6낱말 모두 잡고, 기준을 채우면 문제 없음 (103.7014ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:119:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:126:3
+✖ (나) 근거가 자료와 줄바꿈·공백만 다르면 통과(Review Focus 3) (174.4037ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:132:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:137:3
+✖ (나) 낱말이 하나라도 다르면 evidence_not_in_source (170.1727ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:138:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:142:3
+✖ (나) 근거의 %, _는 와일드카드가 아니다 (101.2227ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:144:18)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:149:3
+✖ (나) 근거가 비면 evidence_missing만 (102.1711ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:150:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:154:3
+✖ (나) 자료가 없는 대회는 evidence_not_in_source (204.818ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:156:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:160:3
+✖ (다) 출처가 공백뿐('   ')이면 evidence_source_missing (87.5075ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:161:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:165:3
+✖ (라) 앞뒤 공백만 다른 선택지(['1947','1950',' 1947 ','2000'])는 duplicate_choices (101.0616ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:166:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:170:3
+✖ 어긴 조건이 여럿이면 모두 돌려준다 (113.884ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:171:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:186:3
+✖ 정답 번호 5, 0, 선택지 3개·5개는 QZ_INVALID (75.7793ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_INVALID): PGRST202 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:174:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:193:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\questions.test.ts:197:3
+✖ 빈 본문, 보이지 않는 글자뿐인 선택지, 201자 선택지, 잘못된 origin은 QZ_INVALID (102.0149ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_INVALID): PGRST202 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:174:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:205:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\questions.test.ts:209:3
+✖ 저장한 문항은 AI 초안도 승인되지 않은 초안이고, 글 앞뒤 공백은 지워진다 (79.8954ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:210:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:229:3
+✖ 승인한 문항을 qz_save_question으로 고치면 다시 초안(approved = false) (69.4413ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:230:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:240:3
+✖ 이미 승인한 문항을 다시 승인하면 QZ_ALREADY, 승인 취소 뒤에는 다시 승인된다 (101.7845ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:241:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:254:3
+✖ 다른 대회의 문항 id로 고치면 QZ_NOT_FOUND (330.7566ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:256:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:260:3
+✖ 없는 문항은 모든 함수가 QZ_NOT_FOUND (91.0474ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_NOT_FOUND): PGRST202 Could not find the function public.qz_delete_question(p_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:174:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:263:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\questions.test.ts:268:3
+✖ 삭제하면 문항이 사라진다 (97.2805ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:269:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:285:3
+✖ 다른 출제자(setterB)와 응시자(playerA)는 저장·삭제·승인·승인 취소·문제 조회 모두 QZ_NOT_OWNER
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\questions.test.ts:296:3
+✖ 응시자(playerA)는 문항 테이블을 읽어도 0행
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\questions.test.ts:302:3
+✖ 외부인은 문항 함수 5개 모두 부를 수 없다(42501)
+  'test did not finish before its parent and was cancelled'
+
+test at tests\db\questions.test.ts:277:1
+✖ 남의 대회와 외부인(A-17·32) (588.1545ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async SuiteContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:282:18)
+      at async TestHook.run (node:internal/test_runner/test:1454:7)
+      at async Suite.runHook (node:internal/test_runner/test:1334:9)
+      at async Suite.run (node:internal/test_runner/test:1944:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:312:3
+✖ 저장·고치기·삭제·승인·승인 취소 모두 QZ_STARTED (270.1356ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:314:19)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:330:3
+✖ 같은 자료를 다시 저장하면 승인이 그대로이고, 근거가 사라진 문항만 승인이 풀린다 (268.253ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at saveQuestion (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:65:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:332:19)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\questions.test.ts:354:3
+✖ 승인 문항 5개를 만든다 (235.0982ms)
+  Error: 준비: 문항 저장 실패 Could not find the function public.qz_save_question(p_body, p_choices, p_contest_id, p_correct, p_criterion, p_evidence, p_evidence_source, p_origin, p_question_id) in the schema cache
+      at addApprovedQuestions (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:159:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/questions.test.ts:356:17)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
