@@ -1,0 +1,455 @@
+# 생성: 2026-12-08 22:51 (KST)
+# Task 4 함수 마이그레이션 적용 전 contests.test.ts 출력(함수 없음 → 실패가 맞음)
+# git log -1 --oneline: a32b7da feat(db): qz 테이블, RLS, 권한 회수 (브랜치 feat/db-contests, 시험 파일은 아직 커밋 전)
+
+(node:25368) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 대회 개최: 역할(R-CON-1, A-16)
+  ✖ 외부인은 qz_create_contest를 부를 수 없다(42501) (77.3969ms)
+  ✖ 프로필이 없는 사용자(noRole)는 개최하지 못한다 (484.7799ms)
+  ✖ 응시자(playerA)는 개최하지 못한다 (336.3514ms)
+  ✖ 출제자가 개최하면 setter_id는 부른 사람이고, 제목 앞뒤 공백은 지워진다 (69.3606ms)
+✖ 대회 개최: 역할(R-CON-1, A-16) (5297.4999ms)
+▶ 대회 개최: 시각과 제목(R-CON-3·4, A-20)
+  ✖ 시작 시각이 과거(1분 전)이면 QZ_TIME (60.4073ms)
+  ✖ 길이 정확히 6분과 정확히 24시간은 저장된다 (163.5087ms)
+  ✖ 길이 5분 59초와 24시간 1초는 QZ_TIME (69.1174ms)
+  ✖ 시각이 비어 있으면 QZ_INVALID (78.297ms)
+  ✖ 제목이 보이지 않는 글자뿐이거나 101자이면 QZ_INVALID (63.9489ms)
+✖ 대회 개최: 시각과 제목(R-CON-3·4, A-20) (437.517ms)
+▶ 대회 수정(R-CON-7, A-17·18)
+  ✖ 주인은 시작 전에 고칠 수 있다 (147.6173ms)
+  ✖ 다른 출제자(setterB)가 고치면 QZ_NOT_OWNER (61.1557ms)
+  ✖ 시작한 뒤에는 주인도 고치지 못한다(QZ_STARTED) (142.419ms)
+  ✖ 고칠 때도 시각 규칙을 지킨다(과거 시작 → QZ_TIME) (221.6748ms)
+  ✖ 없는 대회는 QZ_NOT_FOUND (65.0442ms)
+✖ 대회 수정(R-CON-7, A-17·18) (639.8074ms)
+▶ 자료 저장(R-Q-4·7, A-17·18·32)
+  ✖ 주인이 저장하면 주인만 읽고, 응시자와 다른 출제자는 0행 (195.8468ms)
+  ✖ 빈 자료도 저장된다 (84.0309ms)
+  ✖ 다른 출제자는 QZ_NOT_OWNER, 외부인은 42501 (146.461ms)
+  ✖ 20,001자는 QZ_INVALID (406.1284ms)
+  ✖ 시작한 뒤에는 QZ_STARTED (63.8889ms)
+✖ 자료 저장(R-Q-4·7, A-17·18·32) (897.9094ms)
+▶ 대회 개요 qz_contest_overview(R-CON-6, R-ATT-1)
+  ✖ 외부인: 대회 정보, is_setter = false, my_attempt = null (58.7878ms)
+  ✖ 그 대회의 출제자: is_setter = true (59.2605ms)
+  ✖ 응시자의 my_attempt: 진행 중 → 제출 → 지각 (57.7881ms)
+  ✖ 없는 대회는 QZ_NOT_FOUND (62.4136ms)
+✖ 대회 개요 qz_contest_overview(R-CON-6, R-ATT-1) (239.5344ms)
+▶ 역할 선택 qz_choose_role(R-ROLE-2·3·5, A-06·07)
+  ✖ 외부인은 부를 수 없다(42501) (60.8931ms)
+  ✖ 잘못된 역할과 이름은 QZ_INVALID (59.4865ms)
+  ✖ noRole: 첫 선택은 성공(앞뒤 공백 지움), 둘째는 QZ_ALREADY (61.2738ms)
+  ✖ 이미 응시자인 playerA가 출제자를 고르면 QZ_ALREADY (55.055ms)
+  ✔ playerA가 setterB의 프로필을 직접 고치지 못한다(42501) (132.5427ms)
+✖ 역할 선택 qz_choose_role(R-ROLE-2·3·5, A-06·07) (370.2434ms)
+ℹ tests 28
+ℹ suites 6
+ℹ pass 1
+ℹ fail 27
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10540.4994
+
+✖ failing tests:
+
+test at tests\db\contests.test.ts:38:3
+✖ 외부인은 qz_create_contest를 부를 수 없다(42501) (77.3969ms)
+  AssertionError [ERR_ASSERTION]: 오류 코드가 다름: {"code":"PGRST202","details":"Searched for the function public.qz_create_contest with parameters p_ends_at, p_starts_at, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.","hint":null,"message":"Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache"}
+  + actual - expected
+  
+  + 'PGRST202'
+  - '42501'
+  
+      at expectBlocked (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:159:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:39:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'PGRST202',
+    expected: '42501',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:42:3
+✖ 프로필이 없는 사용자(noRole)는 개최하지 못한다 (484.7799ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_ROLE): PGRST202 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:44:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:47:3
+✖ 응시자(playerA)는 개최하지 못한다 (336.3514ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_ROLE): PGRST202 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:49:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:52:3
+✖ 출제자가 개최하면 setter_id는 부른 사람이고, 제목 앞뒤 공백은 지워진다 (69.3606ms)
+  AssertionError [ERR_ASSERTION]: Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+  + actual - expected
+  
+  + {
+  +   code: 'PGRST202',
+  +   details: 'Searched for the function public.qz_create_contest with parameters p_ends_at, p_starts_at, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.',
+  +   hint: null,
+  +   message: 'Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:55:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { code: 'PGRST202', details: 'Searched for the function public.qz_create_contest with parameters p_ends_at, p_starts_at, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.', hint: null, message: 'Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:62:3
+✖ 시작 시각이 과거(1분 전)이면 QZ_TIME (60.4073ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_TIME): PGRST202 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:64:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:67:3
+✖ 길이 정확히 6분과 정확히 24시간은 저장된다 (163.5087ms)
+  AssertionError [ERR_ASSERTION]: 6분: Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+  + actual - expected
+  
+  + {
+  +   code: 'PGRST202',
+  +   details: 'Searched for the function public.qz_create_contest with parameters p_ends_at, p_starts_at, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.',
+  +   hint: null,
+  +   message: 'Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:72:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { code: 'PGRST202', details: 'Searched for the function public.qz_create_contest with parameters p_ends_at, p_starts_at, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.', hint: null, message: 'Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:76:3
+✖ 길이 5분 59초와 24시간 1초는 QZ_TIME (69.1174ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_TIME): PGRST202 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:80:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:84:3
+✖ 시각이 비어 있으면 QZ_INVALID (78.297ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_INVALID): PGRST202 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:86:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:92:3
+✖ 제목이 보이지 않는 글자뿐이거나 101자이면 QZ_INVALID (63.9489ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_INVALID): PGRST202 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:95:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:101:3
+✖ 주인은 시작 전에 고칠 수 있다 (147.6173ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:102:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:114:3
+✖ 다른 출제자(setterB)가 고치면 QZ_NOT_OWNER (61.1557ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:115:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:120:3
+✖ 시작한 뒤에는 주인도 고치지 못한다(QZ_STARTED) (142.419ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:121:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:127:3
+✖ 고칠 때도 시각 규칙을 지킨다(과거 시작 → QZ_TIME) (221.6748ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:128:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:133:3
+✖ 없는 대회는 QZ_NOT_FOUND (65.0442ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_NOT_FOUND): PGRST202 Could not find the function public.qz_update_contest(p_ends_at, p_id, p_starts_at, p_title) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:135:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:143:3
+✖ 주인이 저장하면 주인만 읽고, 응시자와 다른 출제자는 0행 (195.8468ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:144:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:158:3
+✖ 빈 자료도 저장된다 (84.0309ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:159:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:164:3
+✖ 다른 출제자는 QZ_NOT_OWNER, 외부인은 42501 (146.461ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:165:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:170:3
+✖ 20,001자는 QZ_INVALID (406.1284ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:171:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:178:3
+✖ 시작한 뒤에는 QZ_STARTED (63.8889ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:179:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:186:3
+✖ 외부인: 대회 정보, is_setter = false, my_attempt = null (58.7878ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:187:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:203:3
+✖ 그 대회의 출제자: is_setter = true (59.2605ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:204:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:211:3
+✖ 응시자의 my_attempt: 진행 중 → 제출 → 지각 (57.7881ms)
+  Error: 준비: setterA의 대회 만들기 실패 Could not find the function public.qz_create_contest(p_ends_at, p_starts_at, p_title) in the schema cache
+      at makeContest (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:120:20)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:212:16)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:242:3
+✖ 없는 대회는 QZ_NOT_FOUND (62.4136ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_NOT_FOUND): PGRST202 Could not find the function public.qz_contest_overview(p_contest_id) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:243:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:248:3
+✖ 외부인은 부를 수 없다(42501) (60.8931ms)
+  AssertionError [ERR_ASSERTION]: 오류 코드가 다름: {"code":"PGRST202","details":"Searched for the function public.qz_choose_role with parameters p_display_name, p_role or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.","hint":null,"message":"Could not find the function public.qz_choose_role(p_display_name, p_role) in the schema cache"}
+  + actual - expected
+  
+  + 'PGRST202'
+  - '42501'
+  
+      at expectBlocked (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:159:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:249:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'PGRST202',
+    expected: '42501',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:252:3
+✖ 잘못된 역할과 이름은 QZ_INVALID (59.4865ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_INVALID): PGRST202 Could not find the function public.qz_choose_role(p_display_name, p_role) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:254:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:259:3
+✖ noRole: 첫 선택은 성공(앞뒤 공백 지움), 둘째는 QZ_ALREADY (61.2738ms)
+  AssertionError [ERR_ASSERTION]: Could not find the function public.qz_choose_role(p_display_name, p_role) in the schema cache
+  + actual - expected
+  
+  + {
+  +   code: 'PGRST202',
+  +   details: 'Searched for the function public.qz_choose_role with parameters p_display_name, p_role or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.',
+  +   hint: null,
+  +   message: 'Could not find the function public.qz_choose_role(p_display_name, p_role) in the schema cache'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:262:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { code: 'PGRST202', details: 'Searched for the function public.qz_choose_role with parameters p_display_name, p_role or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.', hint: null, message: 'Could not find the function public.qz_choose_role(p_display_name, p_role) in the schema cache' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:268:3
+✖ 이미 응시자인 playerA가 출제자를 고르면 QZ_ALREADY (55.055ms)
+  AssertionError [ERR_ASSERTION]: 거절 코드가 다름(기대 QZ_ALREADY): PGRST202 Could not find the function public.qz_choose_role(p_display_name, p_role) in the schema cache
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:143:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:270:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,141 @@
+# 생성: 2026-12-09 10:13 (KST)
+# Task 4 보안 검토 보강 전 contests.test.ts 출력(보이지 않는 글자 등 새 시험은 실패가 맞음)
+# git log -1 --oneline: a32b7da feat(db): qz 테이블, RLS, 권한 회수 (브랜치 feat/db-contests, Task 4 파일은 아직 커밋 전)
+
+(node:21532) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 대회 개최: 역할(R-CON-1, A-16)
+  ✔ 외부인은 qz_create_contest를 부를 수 없다(42501) (127.687ms)
+  ✔ 프로필이 없는 사용자(noRole)는 개최하지 못한다 (417.9788ms)
+  ✔ 응시자(playerA)는 개최하지 못한다 (303.043ms)
+  ✔ setter_id를 인자로 끼워 넣으면 함수를 찾지 못해 거절(PGRST202) (152.3261ms)
+  ✔ 출제자가 개최하면 setter_id는 부른 사람이고, 제목 앞뒤 공백은 지워진다 (314.2507ms)
+✔ 대회 개최: 역할(R-CON-1, A-16) (5913.1118ms)
+▶ 대회 개최: 시각과 제목(R-CON-3·4, A-20)
+  ✔ 시작 시각이 과거(1분 전)이면 QZ_TIME (84.0929ms)
+  ✔ 길이 정확히 6분과 정확히 24시간은 저장된다 (169.9834ms)
+  ✔ 길이 5분 59초와 24시간 1초는 QZ_TIME (146.6133ms)
+  ✔ 'infinity' 시각은 거절 (306.8477ms)
+  ✔ 시각이 비어 있으면 QZ_INVALID (76.4277ms)
+  ✔ 제목이 보이지 않는 글자뿐이거나 101자이면 QZ_INVALID (143.8982ms)
+  ✖ 제목이 그 밖의 보이지 않는 글자뿐이거나, 가운데에 방향 제어 문자가 있으면 QZ_INVALID (89.2589ms)
+✖ 대회 개최: 시각과 제목(R-CON-3·4, A-20) (1021.8892ms)
+▶ 대회 수정(R-CON-7, A-17·18)
+  ✔ 주인은 시작 전에 고칠 수 있다 (356.5989ms)
+  ✔ 다른 출제자, 응시자, 프로필 없는 사용자가 고치면 QZ_NOT_OWNER, 외부인은 42501 (347.5799ms)
+  ✖ 고칠 때도 길이(5분 59초, 24시간 1초)와 제목 규칙을 지킨다 (407.5732ms)
+  ✔ 시작한 뒤에는 주인도 고치지 못한다(QZ_STARTED) (208.702ms)
+  ✔ 고칠 때도 시각 규칙을 지킨다(과거 시작 → QZ_TIME) (135.6891ms)
+  ✔ 없는 대회와 null id는 QZ_NOT_FOUND (124.4319ms)
+✖ 대회 수정(R-CON-7, A-17·18) (1582.5761ms)
+▶ 자료 저장(R-Q-4·7, A-17·18·32)
+  ✔ 주인이 저장하면 주인만 읽고, 응시자와 다른 출제자는 0행 (394.6404ms)
+  ✔ 빈 자료도 저장된다 (126.881ms)
+  ✔ 다른 출제자와 응시자는 QZ_NOT_OWNER, 외부인은 42501 (444.5627ms)
+  ✔ 정확히 20,000자는 저장되고, 20,001자와 null은 QZ_INVALID (358.2034ms)
+  ✔ 없는 대회는 QZ_NOT_FOUND (59.3457ms)
+  ✔ 시작한 뒤에는 QZ_STARTED (202.4355ms)
+✔ 자료 저장(R-Q-4·7, A-17·18·32) (1587.9387ms)
+▶ 대회 개요 qz_contest_overview(R-CON-6, R-ATT-1)
+  ✔ 외부인: 대회 정보, is_setter = false, my_attempt = null (132.5662ms)
+  ✔ 그 대회의 출제자: is_setter = true (285.8733ms)
+  ✔ 응시자의 my_attempt: 진행 중 → 제출 → 지각 (830.2022ms)
+  ✖ approved_count는 승인 문항만 세고, 로그인한 응시자에게도 정답·자료 키가 없다 (126.8754ms)
+  ✔ 없는 대회는 QZ_NOT_FOUND (60.9948ms)
+✖ 대회 개요 qz_contest_overview(R-CON-6, R-ATT-1) (1437.8844ms)
+▶ 내부 도우미 qz_private
+  ✔ 외부인도 로그인한 사용자도 부를 수 없다 (119.2139ms)
+✔ 내부 도우미 qz_private (120.2485ms)
+▶ 역할 선택 qz_choose_role(R-ROLE-2·3·5, A-06·07)
+  ✔ 외부인은 부를 수 없다(42501) (66.5983ms)
+  ✖ 잘못된 역할과 이름은 QZ_INVALID (261.2269ms)
+  ✖ noRole: 동시에 두 번 불러도 하나만 성공(앞뒤 공백 지움), 나머지는 QZ_ALREADY (68.6359ms)
+  ✔ 이미 응시자인 playerA가 출제자를 고르면 QZ_ALREADY (61.3729ms)
+  ✔ playerA가 setterB의 프로필을 직접 고치지 못한다(42501) (123.7186ms)
+✖ 역할 선택 qz_choose_role(R-ROLE-2·3·5, A-06·07) (583.0297ms)
+ℹ tests 35
+ℹ suites 7
+ℹ pass 30
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14988.0148
+
+✖ failing tests:
+
+test at tests\db\contests.test.ts:127:3
+✖ 제목이 그 밖의 보이지 않는 글자뿐이거나, 가운데에 방향 제어 문자가 있으면 QZ_INVALID (89.2589ms)
+  AssertionError [ERR_ASSERTION]: QZ_INVALID로 거절돼야 하는데 성공함: "3004e712-7653-4328-9088-54479a8e5d8f"
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:142:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:130:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:158:3
+✖ 고칠 때도 길이(5분 59초, 24시간 1초)와 제목 규칙을 지킨다 (407.5732ms)
+  AssertionError [ERR_ASSERTION]: QZ_INVALID로 거절돼야 하는데 성공함: null
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:142:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:169:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:310:3
+✖ approved_count는 승인 문항만 세고, 로그인한 응시자에게도 정답·자료 키가 없다 (126.8754ms)
+  Error: 준비: 문항 넣기 실패 null value in column "approved" of relation "qz_questions" violates not-null constraint
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:318:22)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\db\contests.test.ts:345:3
+✖ 잘못된 역할과 이름은 QZ_INVALID (261.2269ms)
+  AssertionError [ERR_ASSERTION]: QZ_INVALID로 거절돼야 하는데 성공함: null
+      at expectQzError (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/helpers.ts:142:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:351:7)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\db\contests.test.ts:355:3
+✖ noRole: 동시에 두 번 불러도 하나만 성공(앞뒤 공백 지움), 나머지는 QZ_ALREADY (68.6359ms)
+  AssertionError [ERR_ASSERTION]: [{"code":"P0001","details":null,"hint":null,"message":"QZ_ALREADY: 역할을 이미 정했음"},{"code":"P0001","details":null,"hint":null,"message":"QZ_ALREADY: 역할을 이미 정했음"}]
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/contests.test.ts:363:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

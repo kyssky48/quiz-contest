@@ -1,0 +1,26 @@
+# 생성: 2026-12-09 10:16 (KST)
+# Task 4 함수별 실행 권한. Supabase MCP execute_sql 조회 결과(관리자 권한 조회라 「막힌다」의 증거가 아니라 설정 확인용)
+# 「막힌다」의 증거는 같은 날 2026-12-09-task4-hardening-after.txt의 publishable 키 시험(42501, PGRST202, qz_private 호출 거절)
+# 적용된 마이그레이션: 20261208131852_qz_tables, 20261208133326_qz_tables_constraints,
+#                    20261208135311_qz_contest_functions, 20261209011542_qz_contest_functions_hardening
+#
+# 조회한 SQL:
+# select n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' as fn,
+#   p.prosecdef as secdef,
+#   has_function_privilege('anon', p.oid, 'execute') as anon,
+#   has_function_privilege('authenticated', p.oid, 'execute') as authenticated
+# from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+# where n.nspname in ('public','qz_private') order by 1;
+
+fn                                                                     | secdef | anon  | authenticated
+-----------------------------------------------------------------------+--------+-------+--------------
+public.qz_choose_role(p_role text, p_display_name text)                | true   | false | true
+public.qz_contest_overview(p_contest_id uuid)                          | true   | true  | true
+public.qz_create_contest(p_title text, p_starts_at timestamptz, p_ends_at timestamptz)          | true | false | true
+public.qz_save_source(p_contest_id uuid, p_text text)                  | true   | false | true
+public.qz_update_contest(p_id uuid, p_title text, p_starts_at timestamptz, p_ends_at timestamptz) | true | false | true
+qz_private.check_contest_input(p_title text, p_starts_at timestamptz, p_ends_at timestamptz)   | false | false | false
+qz_private.require_user()                                              | false  | false | false
+qz_private.trim_space(p text)                                          | false  | false | false
+
+# 표기: timestamptz는 조회 결과의 timestamp with time zone을 줄여 적음. 그 밖의 값은 조회 결과 그대로

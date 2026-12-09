@@ -72,11 +72,22 @@ export async function userId(user: TestUser): Promise<string> {
 
 /** 준비 단계: 제목이 title인 시험용 대회와 딸린 행을 지운다(secret 키) */
 export async function deleteContestsTitled(title: string): Promise<void> {
-  const a = admin();
-  const { data, error } = await a.from('qz_contests').select('id').eq('title', title);
+  const { data, error } = await admin().from('qz_contests').select('id').eq('title', title);
   if (error) throw new Error(`시험 대회 조회 실패: ${error.message}`);
-  const ids = (data ?? []).map((r) => r.id as string);
+  await deleteContests((data ?? []).map((r) => r.id as string));
+}
+
+/** 준비 단계: 시험 출제자(setterA, setterB)가 만든 대회를 모두 지운다(secret 키) */
+export async function deleteTestContests(): Promise<void> {
+  const setters = [await userId('setterA'), await userId('setterB')];
+  const { data, error } = await admin().from('qz_contests').select('id').in('setter_id', setters);
+  if (error) throw new Error(`시험 대회 조회 실패: ${error.message}`);
+  await deleteContests((data ?? []).map((r) => r.id as string));
+}
+
+async function deleteContests(ids: string[]): Promise<void> {
   if (ids.length === 0) return;
+  const a = admin();
   // 응답은 응시가 지워질 때 함께 지워진다(on delete cascade). 자료도 대회와 함께 지워진다
   for (const table of ['qz_attempts', 'qz_questions']) {
     const { error: e } = await a.from(table).delete().in('contest_id', ids);
@@ -84,6 +95,52 @@ export async function deleteContestsTitled(title: string): Promise<void> {
   }
   const { error: e } = await a.from('qz_contests').delete().in('id', ids);
   if (e) throw new Error(`qz_contests 지우기 실패: ${e.message}`);
+}
+
+const minutes = (n: number) => n * 60_000;
+
+/**
+ * 출제자 owner가 publishable 키로 qz_create_contest를 불러 대회를 만든다.
+ * 시작은 지금부터 startsInMin분 뒤, 길이는 lengthMin분
+ */
+export async function makeContest(
+  owner: TestUser,
+  startsInMin = 10,
+  lengthMin = 60,
+  title = '시험용 대회',
+): Promise<string> {
+  const startsAt = new Date(Date.now() + minutes(startsInMin));
+  const endsAt = new Date(startsAt.getTime() + minutes(lengthMin));
+  const c = await signedIn(owner);
+  const { data, error } = await c.rpc('qz_create_contest', {
+    p_title: title,
+    p_starts_at: startsAt.toISOString(),
+    p_ends_at: endsAt.toISOString(),
+  });
+  if (error) throw new Error(`준비: ${owner}의 대회 만들기 실패 ${error.message}`);
+  return data as string;
+}
+
+/** 준비 단계: 대회를 지금 진행 중으로 옮긴다(시작 1분 전, 종료 59분 뒤). secret 키 */
+export async function openNow(contestId: string): Promise<void> {
+  const { error } = await admin()
+    .from('qz_contests')
+    .update({
+      starts_at: new Date(Date.now() - minutes(1)).toISOString(),
+      ends_at: new Date(Date.now() + minutes(59)).toISOString(),
+    })
+    .eq('id', contestId);
+  if (error) throw new Error(`준비: 대회 시각 옮기기 실패 ${error.message}`);
+}
+
+/** DB 함수가 'QZ_<코드>: 설명'으로 거절했는지 확인한다 */
+export async function expectQzError(
+  p: PromiseLike<{ error: { code?: string; message: string } | null; data?: unknown }>,
+  code: string,
+): Promise<void> {
+  const { error, data } = await p;
+  assert.ok(error, `${code}로 거절돼야 하는데 성공함: ${JSON.stringify(data)}`);
+  assert.ok(error.message.startsWith(`${code}:`), `거절 코드가 다름(기대 ${code}): ${error.code} ${error.message}`);
 }
 
 /**
