@@ -57,6 +57,46 @@ form select {
   padding: 4px 8px;
 }
 
+.attempt-question {
+  border: 1px solid #8886;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  counter-reset: choice;
+}
+
+.answer-choice {
+  display: block;
+  margin: 4px 0;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+/* 선택지 번호는 글자가 아니라 CSS로 붙인다(단추 글은 선택지 글 그대로) */
+.answer-choice::before {
+  counter-increment: choice;
+  content: counter(choice) ") ";
+}
+
+.answer-choice[aria-pressed="true"] {
+  font-weight: bold;
+  outline: 3px solid #36c;
+}
+
+.warning {
+  font-weight: bold;
+}
+
+.leaderboard table {
+  border-collapse: collapse;
+}
+
+.leaderboard th,
+.leaderboard td {
+  border: 1px solid #8886;
+  padding: 4px 8px;
+}
+
 .site-footer {
   padding: 12px 0;
   border-top: 1px solid #8884;
