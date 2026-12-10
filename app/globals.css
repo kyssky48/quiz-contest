@@ -20,6 +20,43 @@ body {
   padding: 16px 0;
 }
 
+fieldset.plain {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+form label {
+  display: block;
+  margin: 6px 0;
+}
+
+form input:not([type="radio"]),
+form textarea,
+form select {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  box-sizing: border-box;
+}
+
+.draft-card {
+  border: 1px solid #8886;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+
+.attempts table {
+  border-collapse: collapse;
+}
+
+.attempts th,
+.attempts td {
+  border: 1px solid #8886;
+  padding: 4px 8px;
+}
+
 .site-footer {
   padding: 12px 0;
   border-top: 1px solid #8884;
