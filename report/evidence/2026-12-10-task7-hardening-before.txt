@@ -1,0 +1,70 @@
+# 생성: 2026-12-10 16:19 (KST)
+# Task 7 보안 검토 보강 전 results.test.ts 출력(공개 뒤 제출을 지각으로 보는 시험은 실패가 맞음)
+# git log -1 --oneline: e81941a feat(db): 응시, 제출, 채점, 화면 이탈 기록 (브랜치 feat/db-results, Task 7 파일은 아직 커밋 전)
+
+(node:21516) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/db/results.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ 순위표(qz_leaderboard, R-LB-1~6, A-05·28)
+  ✔ (3점, 100초), (3점, 100초), (2점, 50초)는 순위 1, 1, 3(R-LB-4) (3658.2523ms)
+  ✔ 걸린 시간은 초 아래를 버린다: (3점, 100.9초)와 (3점, 100.2초)는 둘 다 100초, 같은 순위(R-SUB-8) (1857.2045ms)
+  ✔ 점수가 같으면 걸린 시간이 짧은 쪽이 앞(R-LB-3) (1730.3081ms)
+  ✔ 지각과 미제출은 순위표에 없고, 다른 대회의 응시도 섞이지 않는다(A-28, R-LB-1) (1690.2331ms)
+  ✔ 행의 키는 rank, display_name, score, elapsed뿐이고 값은 숫자·이름이다(A-05, R-LB-2·5) (1414.7573ms)
+  ✔ 외부인도 볼 수 있다(R-LB-6). 응시가 없으면 빈 목록, 없는 대회는 QZ_NOT_FOUND (245.2434ms)
+✔ 순위표(qz_leaderboard, R-LB-1~6, A-05·28) (15508.4431ms)
+▶ 내 답안(qz_my_result, R-MY-1~5, A-01·02·04)
+  ✔ 공개 시각 전: 점수는 보이고, 어느 행에도 correct_choice 키가 없다(A-02, R-MY-2·3) (76.7523ms)
+  ✔ 행은 응시 화면에서 본 순서이고, my_choice는 내가 고른 섞기 전 번호와 그 글이다(R-MY-4) (82.4267ms)
+  ✔ 미제출 응시는 공개 전에도 문항 행과 정답이 없다(R-MY-3) (119.8275ms)
+  ✔ 종료 시각이 지났어도 공개 시각(종료 + 5분) 전이면 정답이 없다(A-01·02, R-MY-1) (367.1541ms)
+  ✔ 공개 시각 뒤: revealed = true이고 행마다 정답 선택지가 있다(R-MY-4) (246.2578ms)
+  ✔ 지각 응시도 공개 뒤 자기 답안과 정답을 보고, 점수는 0이다 (85.0834ms)
+  ✔ 미제출 응시는 공개 뒤에도 문항 행과 정답이 없다(Task 7 결정) (84.4657ms)
+  ✔ 응시하지 않은 사람(출제자 포함)은 null, 없는 대회는 QZ_NOT_FOUND, 외부인은 부를 수 없다(A-01) (1419.5782ms)
+  ✔ 공개 뒤에도 남의 답안·응시 행은 테이블로 읽을 수 없다(A-04·30, R-MY-5·7) (238.2881ms)
+✔ 내 답안(qz_my_result, R-MY-1~5, A-01·02·04) (4507.2197ms)
+▶ 정답 공개 뒤의 제출(R-MY-1, R-SUB-4, A-28)
+  ✔ 공개 뒤 미제출 응시가 답을 저장하고 내면 지각 0점이고, 내 답안에는 답과 정답이 보이며 순위표에는 없다 (1597.6938ms)
+  ✖ 정답 공개 시각 뒤의 제출은 시작한 지 5분이 안 됐어도 지각이다(공개 뒤에 정상 제출이 생기지 않게) (1345.508ms)
+✖ 정답 공개 뒤의 제출(R-MY-1, R-SUB-4, A-28) (2946.1668ms)
+▶ 응시 목록(qz_contest_attempts, R-LEAVE-4, A-03)
+  ✔ 그 대회의 출제자는 응시마다 이름, 시각, 지각, 점수, 이탈 횟수를 본다(R-LEAVE-4) (79.9488ms)
+  ✔ 응시 목록과 대회 개요 어디에도 이메일(@)이 없다(A-05) (262.323ms)
+  ✔ 다른 출제자와 응시자는 QZ_NOT_OWNER, 외부인은 42501, 없는 대회는 QZ_NOT_FOUND(A-03) (268.3431ms)
+✔ 응시 목록(qz_contest_attempts, R-LEAVE-4, A-03) (1916.287ms)
+ℹ tests 20
+ℹ suites 4
+ℹ pass 19
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26021.0467
+
+✖ failing tests:
+
+test at tests\db\results.test.ts:308:3
+✖ 정답 공개 시각 뒤의 제출은 시작한 지 5분이 안 됐어도 지각이다(공개 뒤에 정상 제출이 생기지 않게) (1345.508ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   score: 5,
+  +   status: 'submitted'
+  -   score: 0,
+  -   status: 'late'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/db/results.test.ts:316:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { score: 5, status: 'submitted' },
+    expected: { status: 'late', score: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
