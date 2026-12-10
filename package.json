@@ -10,7 +10,8 @@
     "lint": "eslint",
     "test:unit": "node --test \"tests/unit/**/*.test.ts\"",
     "test:db": "node --env-file=.env.test --test --test-concurrency=1 \"tests/db/**/*.test.ts\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:local": "node --env-file=.env.test node_modules/@playwright/test/cli.js test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -1,0 +1,21 @@
+# 생성: 2026-12-10 16:46 (KST)
+# Task 8 Step 5: 로컬 개발 서버(http://localhost:3000)에 npm run test:e2e:local(Playwright, Edge). 비밀번호는 .env.test에서 읽고 출력하지 않음
+# git log -1 --oneline: 6a23f98 feat(db): 내 답안, 순위표, 응시 목록 (브랜치 feat/auth, Task 8 파일은 아직 커밋 전)
+
+
+> quiz-contest@0.1.0 test:e2e:local
+> node --env-file=.env.test node_modules/@playwright/test/cli.js test
+
+
+Running 6 tests using 1 worker
+
+(node:27656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\auth.spec.ts:14:1 › 로그아웃 상태의 첫 화면에 로그인 칸 4개가 있다(공고 2.6.2항) (1.8s)
+  ok 2 tests\e2e\auth.spec.ts:22:1 › 출제자로 로그인하면 이름·역할·로그아웃이 보이고, 로그아웃하면 로그인 칸으로 돌아온다 (4.3s)
+  ok 3 tests\e2e\auth.spec.ts:34:1 › 역할이 없는 계정은 로그인 뒤 역할 선택 화면으로 간다(R-ROLE-3) (3.3s)
+  ok 4 tests\e2e\auth.spec.ts:45:1 › 틀린 비밀번호는 result에 「막힘」 (2.9s)
+  ok 5 tests\e2e\auth.spec.ts:51:1 › 역할이 있는 사용자가 /onboarding에 오면 첫 화면으로 돌아간다 (5.5s)
+  ok 6 tests\e2e\auth.spec.ts:58:1 › 인증 코드가 틀린 callback은 다른 사이트로 가지 않고 첫 화면에 「막힘」(A-26) (2.1s)
+
+  6 passed (22.6s)
