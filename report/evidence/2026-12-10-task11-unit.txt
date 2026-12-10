@@ -1,0 +1,99 @@
+# 생성: 2026-12-10 21:05 (KST)
+# Task 11: npm run test:unit(ai.test.ts 17개 포함). git log -1 --oneline: cdcd85d feat: 대회 화면 출제자 구역(자료, 문항, 승인, 응시 목록)
+
+
+> quiz-contest@0.1.0 test:unit
+> node --test "tests/unit/**/*.test.ts"
+
+(node:20796) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/ai.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ parseDrafts
+  ✔ 형식이 맞는 JSON 배열 (7.4782ms)
+  ✔ 코드 블록 울타리(```json)를 벗긴다 (0.5812ms)
+  ✔ 형식이 맞는 문항만 남긴다(선택지 3개, 정답 5는 버림) (0.4497ms)
+  ✔ JSON이 아닌 글은 빈 배열 (0.8205ms)
+  ✔ 앞뒤에 설명 글이 붙어도 JSON 배열을 찾는다 (0.5143ms)
+  ✔ { "questions": [...] }처럼 감싼 형태도 읽는다 (0.3139ms)
+  ✔ 빈 본문, 빈 선택지, 문자열이 아닌 값, 정수가 아닌 정답은 버린다 (0.4295ms)
+  ✔ 판단 기준이 없으면 빈 글, 앞뒤 공백은 지운다 (0.4176ms)
+  ✔ 한 번에 최대 10개만 (1.844ms)
+✔ parseDrafts (19.2674ms)
+▶ requestDrafts
+  ✔ 서버 키와 모델, max_tokens 4096으로 chat/completions를 부르고 본문 글을 돌려준다 (113.2599ms)
+  ✔ OPENROUTER_MODEL이 있으면 그 모델 (2.1682ms)
+  ✔ 키가 없으면 부르지 않고 예외 (1.5464ms)
+  ✔ HTTP 오류(틀린 키 401 등)는 예외 (1.456ms)
+  ✔ 제한 시간은 90초(무료 추론 모델의 응답이 20~46초로 들쭉날쭉함) (0.2791ms)
+  ✔ 머리말은 왔는데 본문을 읽는 도중 시간 제한에 걸리면 「시간 초과」(JSON 오류로 가리지 않음) (2.8236ms)
+  ✔ 요청 자체가 시간 제한에 걸려도 「시간 초과」 (0.7053ms)
+  ✔ 본문 글이 비었거나 응답 형식이 다르면 예외 (1.9672ms)
+✔ requestDrafts (125.7868ms)
+(node:18428) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/env.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ buildShaLabel
+  ✔ 커밋 번호는 앞 7자리만 보인다 (2.4865ms)
+  ✔ 값이 없으면(로컬) local (0.4542ms)
+✔ buildShaLabel (7.1684ms)
+(node:2284) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/errors.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ toResultMessage
+  ✔ DB 함수의 거절(QZ_코드: 글)은 「막힘: 글」 (7.4471ms)
+  ✔ 코드만 있고 글이 비었으면 코드별 기본 글 (27.8926ms)
+  ✔ 권한 없음(42501)은 「막힘: 권한이 없음」 (1.0013ms)
+  ✔ 로그인 실패는 「막힘: 이메일이나 비밀번호가 맞지 않음」 (0.5543ms)
+  ✔ 그 밖의 오류는 원래 글을 내보내지 않는다 (0.7928ms)
+  ✔ 글 중간의 QZ_는 코드로 보지 않는다 (0.4272ms)
+  ✔ 결과는 언제나 「막힘」으로 시작한다(공고 2.6.6항) (1.012ms)
+✔ toResultMessage (62.5442ms)
+(node:16420) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/problems.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ problemLabel
+  ✔ DB의 문제 코드 6개는 모두 한국어 설명이 있다 (2.111ms)
+  ✔ 주요 설명 (0.5792ms)
+  ✔ 모르는 코드는 코드를 그대로 보이지 않는다 (0.3224ms)
+✔ problemLabel (9.1651ms)
+▶ toResultMessage(QZ_PROBLEMS)
+  ✔ 승인 거절의 문제 코드도 한국어로 (1.3054ms)
+✔ toResultMessage(QZ_PROBLEMS) (2.2331ms)
+(node:23856) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/safe-next.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ safeNextPath
+  ✔ 이 앱 안의 상대 경로는 그대로 (2.3764ms)
+  ✔ 다른 사이트로 가는 값은 첫 화면으로(A-26) (0.6722ms)
+  ✔ 값이 없으면 첫 화면으로 (0.3589ms)
+✔ safeNextPath (7.1966ms)
+(node:10204) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/time.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ contestStatus
+  ✔ 시작 전·진행 중·끝남(시작 시각 포함, 종료 시각부터 끝남) (1.8038ms)
+✔ contestStatus (4.4749ms)
+▶ parseKstInput
+  ✔ datetime-local 형식(시간대 없음)은 한국 시각 (1.3799ms)
+  ✔ 시간대가 있으면 그 시간대로 (0.3489ms)
+  ✔ 앞뒤 공백은 무시 (0.2697ms)
+  ✔ 형식이 틀리면 QZ_INVALID (2.173ms)
+✔ parseKstInput (5.0209ms)
+▶ formatKst
+  ✔ 한국 시각 「YYYY-MM-DD HH:mm」 (3.1274ms)
+  ✔ 읽고 다시 쓰면 같다 (1.0347ms)
+✔ formatKst (5.2883ms)
+ℹ tests 40
+ℹ suites 10
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1050.8793

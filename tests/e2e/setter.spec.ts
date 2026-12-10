@@ -232,7 +232,7 @@ test('시작한 대회는 입력 칸과 단추가 없고, 응시 목록에 화�
   await login(page, 'setterA');
   await page.goto(`/contests/${id}`);
   await expect(page.getByText('대회가 시작되어 고칠 수 없습니다')).toBeVisible();
-  for (const tid of ['source-text', 'source-save', 'question-body', 'question-save', 'question-approve', 'question-unapprove']) {
+  for (const tid of ['source-text', 'source-save', 'ai-draft', 'question-body', 'question-save', 'question-approve', 'question-unapprove']) {
     await expect(page.getByTestId(tid), tid).toHaveCount(0);
   }
   const row = page.locator('tr').filter({ hasText: '시험응시자A' });

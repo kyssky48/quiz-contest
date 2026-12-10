@@ -4,6 +4,7 @@
 'use server';
 
 import { refresh } from 'next/cache';
+import { generateDrafts } from './ai.ts';
 import { getViewer } from '../../lib/auth.ts';
 import { toResultMessage } from '../../lib/errors.ts';
 import { createClient } from '../../lib/supabase/server.ts';
@@ -105,5 +106,6 @@ export async function setterAction(prev: SetterState, fd: FormData): Promise<Set
   if (fd.has('unapprove')) return unapproveQuestion(prev, fd);
   if (fd.has('delete')) return deleteQuestion(prev, fd);
   if (fd.get('intent') === 'save_source') return saveSource(prev, fd);
+  if (fd.get('intent') === 'ai_draft') return generateDrafts(prev, fd);
   return saveQuestion(prev, fd);
 }

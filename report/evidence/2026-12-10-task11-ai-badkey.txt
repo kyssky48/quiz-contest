@@ -1,0 +1,16 @@
+# 생성: 2026-12-10 20:25 (KST)
+# Task 11 Step 5: OPENROUTER_API_KEY를 일부러 틀리게 한 개발 서버(.claude/launch.json의 next-dev-badkey, 환경 변수로 덮어씀. .env.local은 그대로)에서 ai-draft 1회
+# 명령: E2E_AI_BADKEY=1 npm run test:e2e:local -- tests/e2e/ai.spec.ts -g 틀린 키. git log -1 --oneline: cdcd85d feat: 대회 화면 출제자 구역(자료, 문항, 승인, 응시 목록) (브랜치 feat/ai-draft, Task 11 파일은 커밋 전)
+
+
+Running 1 test using 1 worker
+
+(node:15832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\ai.spec.ts:80:1 › 틀린 키: 「실패」와 손으로 넣는 칸 안내, 손으로 넣기는 그대로 된다(R-AI-2) (18.2s)
+
+  1 passed (24.1s)
+
+## 개발 서버 기록(preview_logs, 'AI 초안 실패' 검색)
+AI 초안 실패: 오픈라우터 HTTP 401
+(키를 환경 변수로 덮어쓴 것이 실제로 적용되었음을 보임. 키 값은 기록하지 않음. 가짜 값은 오픈라우터 키의 접두어로 시작하지 않게 함: 저장소의 키 문자열 0건 검사(PLAN Task 17))

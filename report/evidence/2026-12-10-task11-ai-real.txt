@@ -1,0 +1,14 @@
+# 생성: 2026-12-10 20:20 (KST)
+# Task 11 Step 5: 로컬 개발 서버(.env.local의 실제 OPENROUTER_API_KEY, 키 값은 출력하지 않음)에서 ai-draft 실제 호출 1회. 제한 90초
+# 명령: E2E_AI=1 npm run test:e2e:local -- tests/e2e/ai.spec.ts -g 실제 호출. git log -1 --oneline: cdcd85d feat: 대회 화면 출제자 구역(자료, 문항, 승인, 응시 목록) (브랜치 feat/ai-draft, Task 11 파일은 커밋 전)
+# 참고: 제한 45초였던 첫 실행(20:10)은 「실패」였음. 원인은 시간 초과(본문을 읽는 중 끊김). 그래서 90초로 늘림(DESIGN 5.6절)
+
+
+Running 1 test using 1 worker
+
+(node:14344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+AI 결과: AI 초안 5개를 만들었습니다: 근거의 출처를 채우고 내용을 확인한 뒤 승인하세요 / 초안 카드 5
+  ok 1 tests\e2e\ai.spec.ts:54:1 › 실제 호출: 초안이 생기거나 「실패」와 손으로 넣는 칸 안내(공고 3.1.1항 ⑧) (32.2s)
+
+  1 passed (37.9s)

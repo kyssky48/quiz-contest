@@ -413,7 +413,7 @@ expect(parseDrafts(JSON.stringify([ok, { ...ok, choices: ['a','b','c'] }, { ...o
 expect(parseDrafts('죄송합니다')).toEqual([]);
 ```
 
-- [ ] **Step 2:** FAIL → **Step 3:** 구현. `generateDrafts`는 오픈라우터를 부르기 **전에** 그 대회 출제자이고 시작 전인지 `qz_contest_overview`로 확인하고, 아니면 「막힘」(A-24). 모델 `process.env.OPENROUTER_MODEL ?? 'nvidia/nemotron-3.5-super-vl:free'`, `max_tokens: 4096`, 제한 시간 45초(`AbortSignal.timeout`), `export const maxDuration = 60`(Vercel 상한은 문서로 확인). 저장은 `qz_save_question(..., p_evidence_source => '', p_origin => 'ai')`. 0개거나 예외면 `실패: AI 초안을 만들지 못했습니다. 아래 칸에 문항을 직접 넣어 주세요.` → **Step 4:** PASS
+- [ ] **Step 2:** FAIL → **Step 3:** 구현. `generateDrafts`는 오픈라우터를 부르기 **전에** 그 대회 출제자이고 시작 전인지 `qz_contest_overview`로 확인하고, 아니면 「막힘」(A-24). 모델 `process.env.OPENROUTER_MODEL ?? 'nvidia/nemotron-3.5-super-vl:free'`, `max_tokens: 4096`, 제한 시간 90초(`AbortSignal.timeout`, 처음 45초에서 실제 호출 결과로 늘림), `export const maxDuration = 120`을 `app/contests/[id]/page.tsx`에(서버 액션은 page 단위, Vercel Hobby 상한 300초). 저장은 `qz_save_question(..., p_evidence_source => '', p_origin => 'ai')`. 0개거나 예외면 `실패: AI 초안을 만들지 못했습니다. 아래 칸에 문항을 직접 넣어 주세요.` → **Step 4:** PASS
 - [ ] **Step 5:** 로컬에서 실제 호출 1회(초안 생김 또는 「실패」), `OPENROUTER_API_KEY`를 일부러 틀리게 한 실행 1회(「실패」와 안내)를 확인. 키 값은 출력하지 않음
 - [ ] **Step 6: 커밋** `feat: AI 문항 초안과 실패 처리`
 

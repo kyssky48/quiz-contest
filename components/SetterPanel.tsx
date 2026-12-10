@@ -68,7 +68,14 @@ export default function SetterPanel({ contestId, editable, data }: { contestId: 
             </label>
             <button data-testid="source-save" type="submit" name="intent" value="save_source" disabled={busy}>
               자료 저장
+            </button>{' '}
+            <button data-testid="ai-draft" type="submit" name="intent" value="ai_draft" disabled={busy}>
+              AI 초안 만들기
             </button>
+            <p>
+              AI 초안은 이 자료로 문항을 만들어 초안 목록에 더합니다(최대 90초). 근거의 출처는 비어 있으니 채운 뒤 승인하세요. AI가
+              실패하면 아래 칸에 직접 넣으면 됩니다.
+            </p>
           </fieldset>
           <QuestionForm value={question} onChange={setQuestion} pending={busy} />
           </fieldset>

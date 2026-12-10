@@ -6,6 +6,9 @@ import { getContestOverview } from '../../../lib/contests.ts';
 import { getSetterData } from '../../../lib/setter.ts';
 import { contestStatus, formatKst } from '../../../lib/time.ts';
 
+// 이 화면의 서버 액션 실행 시간 상한(초). AI 초안이 오픈라우터를 최대 90초 기다린다(DESIGN 5.6절, Vercel Hobby 상한 300초)
+export const maxDuration = 120;
+
 export default async function ContestPage({ params }: PageProps<'/contests/[id]'>) {
   const { id } = await params;
   const contest = await getContestOverview(id);
