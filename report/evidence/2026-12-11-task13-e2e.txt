@@ -1,0 +1,84 @@
+# 생성: 2026-12-11 10:26 (KST)
+# Task 13: 로컬 개발 서버에 화면 시험 전체(npm run test:e2e:local, Playwright, Edge). grader-flow.spec.ts 2개(채점 순서, 지각 315초 실제 대기) 포함, 화면마다 공고 2.6.11항 표지 점검 ①②③ 줄을 함께 남김. AI를 실제로 부르는 시험 2개는 건너뜀. git log -1 --oneline: 7f7f957 feat: 응시자 구역, 응시 화면, 내 답안, 순위표 (브랜치 feat/grader-flow, Task 13 파일은 커밋 전)
+
+
+> quiz-contest@0.1.0 test:e2e:local
+> node --env-file=.env.test node_modules/@playwright/test/cli.js test
+
+
+Running 31 tests using 1 worker
+
+(node:5340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\ai.spec.ts:32:1 › 출제자 구역에 ai-draft 단추가 있고, 자료가 비면 AI를 부르지 않고 「실패」와 손으로 넣는 칸 안내 (5.9s)
+  ok  2 tests\e2e\ai.spec.ts:42:1 › 다른 출제자와 응시자에게는 ai-draft가 없다(A-24) (12.6s)
+  -   3 tests\e2e\ai.spec.ts:55:1 › 실제 호출: 초안이 생기거나 「실패」와 손으로 넣는 칸 안내(공고 3.1.1항 ⑧)
+  -   4 tests\e2e\ai.spec.ts:81:1 › 틀린 키: 「실패」와 손으로 넣는 칸 안내, 손으로 넣기는 그대로 된다(R-AI-2)
+  ok  5 tests\e2e\attempt.spec.ts:71:1 › 응시 시작 → 고른 답 유지 → 화면 이탈 1번 → 제출 → 내 답안·순위표·leave-count(PLAN Task 12 Step 7) (18.5s)
+  ok  6 tests\e2e\attempt.spec.ts:152:1 › 5분이 지난 미제출 응시: 이어 풀기 링크, 문항 그대로, 제출하면 「지각」, 순위표에 없음(보충 1번, R-SUB-4) (8.4s)
+  ok  7 tests\e2e\attempt.spec.ts:174:1 › 응시 화면에서 「대회 화면으로」 링크로 나가면 화면 이탈 1번(R-LEAVE-1) (6.9s)
+  ok  8 tests\e2e\attempt.spec.ts:187:1 › 정답 공개 시각 뒤에는 행마다 correct-choice(R-MY-1) (5.8s)
+  ok  9 tests\e2e\attempt.spec.ts:208:1 › 외부인: 첫 화면 → 대회 링크 → 순위표, 응시 단추 없음(공고 2.6.1·2.6.8항) (3.8s)
+  ok 10 tests\e2e\attempt.spec.ts:228:1 › 시작 전 대회와 승인 문항이 모자란 대회에는 start-attempt가 없다(R-ATT-2·3) (8.6s)
+  ok 11 tests\e2e\auth.spec.ts:14:1 › 로그아웃 상태의 첫 화면에 로그인 칸 4개가 있다(공고 2.6.2항) (1.6s)
+  ok 12 tests\e2e\auth.spec.ts:22:1 › 출제자로 로그인하면 이름·역할·로그아웃이 보이고, 로그아웃하면 로그인 칸으로 돌아온다 (3.0s)
+  ok 13 tests\e2e\auth.spec.ts:34:1 › 역할이 없는 계정은 로그인 뒤 역할 선택 화면으로 간다(R-ROLE-3) (3.7s)
+  ok 14 tests\e2e\auth.spec.ts:45:1 › 틀린 비밀번호는 result에 「막힘」 (2.3s)
+  ok 15 tests\e2e\auth.spec.ts:51:1 › 역할이 있는 사용자가 /onboarding에 오면 첫 화면으로 돌아간다 (4.2s)
+  ok 16 tests\e2e\auth.spec.ts:58:1 › 인증 코드가 틀린 callback은 다른 사이트로 가지 않고 첫 화면에 「막힘」(A-26) (2.4s)
+  ok 17 tests\e2e\contests.spec.ts:36:1 › 출제자가 대회를 저장하면 대회 화면으로 가고, 넣은 한국 시각이 그대로 보인다(R-CON-5·6) (7.0s)
+  ok 18 tests\e2e\contests.spec.ts:59:1 › 빈칸·틀린 값은 500 오류가 아니라 result에 「막힘」(Review Focus 5, A-20) (12.2s)
+  ok 19 tests\e2e\contests.spec.ts:77:1 › 제목의 HTML은 목록과 대회 화면에 글자 그대로 보이고 실행되지 않는다(A-25) (6.2s)
+  ok 20 tests\e2e\contests.spec.ts:95:1 › 응시자에게는 대회 개최 링크가 없고, /contests/new에는 양식이 없다(R-CON-1) (4.1s)
+  ok 21 tests\e2e\contests.spec.ts:103:1 › 외부인도 첫 화면에서 대회 목록과 대회 화면을 본다(공고 2.6.1항) (3.4s)
+  ok 22 tests\e2e\contests.spec.ts:117:1 › 없는 대회는 404 화면 (2.0s)
+== 첫 화면(시험출제자A)
+① 이 화면에 있는 공고 표지 4개: logout, contest-new, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== /contests/new(시험출제자A)
+① 이 화면에 있는 공고 표지 7개: contest-title, contest-starts, contest-ends, contest-save, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 대회 화면(시험출제자A, 승인 5개)
+① 이 화면에 있는 공고 표지 16개: question-body, question-choice-1, question-choice-2, question-choice-3, question-choice-4, question-correct, question-save, source-text, source-save, ai-draft, question-criterion, question-evidence, question-evidence-source, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 1개: question-unapprove
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 대회 화면(시험응시자A, 응시 전)
+① 이 화면에 있는 공고 표지 4개: start-attempt, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 응시 화면(시험응시자A)
+① 이 화면에 있는 공고 표지 6개: attempt-question, answer-choice, submit-answers, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 20 / 전체 answer-choice 20
+== 대회 화면(시험응시자A, 제출 뒤)
+① 이 화면에 있는 공고 표지 12개: result, my-answers, my-score, my-answer-row, my-choice, leaderboard-row, rank, name, score, elapsed, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 첫 화면(외부인)
+① 이 화면에 있는 공고 표지 8개: login-email, login-password, login-submit, login-github, contest-link, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 대회 화면(외부인)
+① 이 화면에 있는 공고 표지 7개: leaderboard-row, rank, name, score, elapsed, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+  ok 23 tests\e2e\grader-flow.spec.ts:70:1 › 채점 순서: 개최 → 자료·문항 5개 저장·승인 → 시작 대기 → 응시·제출 → 내 답안 → 순위표 → 외부인 순위표 (3.0m)
+== 응시 화면(315초 뒤 다시 열기)
+① 이 화면에 있는 공고 표지 6개: attempt-question, answer-choice, submit-answers, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 20 / 전체 answer-choice 20
+  ok 24 tests\e2e\grader-flow.spec.ts:166:1 › 지각: 응시 뒤 315초 → 응시 화면을 다시 열어도 문항이 남고, 제출하면 「지각」, 순위표에 없음(보충 1·3번) (5.5m)
+  ok 25 tests\e2e\setter.spec.ts:64:1 › 채점 순서: 자료를 넣고 양식 1개를 채워 저장하면 초안이 되고, 그 초안의 승인 단추로 승인된다 (8.5s)
+  ok 26 tests\e2e\setter.spec.ts:103:1 › 승인 조건을 어긴 초안은 승인 단추가 막히고 남은 문제가 글로 보인다(공고 2.5절 3번) (10.4s)
+  ok 27 tests\e2e\setter.spec.ts:156:1 › 빈칸 문항 저장은 result에 「막힘」이고 넣은 값이 남는다(Review Focus 5) (6.1s)
+  ok 28 tests\e2e\setter.spec.ts:167:1 › 승인 취소와 삭제 (6.7s)
+  ok 29 tests\e2e\setter.spec.ts:186:1 › 처리 중에는 result에 앞 글이 남지 않고, 넣은 칸이 처리 결과로 지워지지 않는다 (8.6s)
+  ok 30 tests\e2e\setter.spec.ts:220:1 › 시작한 대회는 입력 칸과 단추가 없고, 응시 목록에 화면 이탈 횟수가 보인다(A-18, R-LEAVE-4) (5.2s)
+  ok 31 tests\e2e\setter.spec.ts:243:1 › 다른 출제자와 응시자, 외부인에게는 출제자 구역과 자료가 없다(A-17·32) (14.1s)
+
+  Slow test file: tests\e2e\grader-flow.spec.ts (8.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 skipped
+  29 passed (11.6m)
