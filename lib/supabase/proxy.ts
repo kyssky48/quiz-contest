@@ -2,13 +2,14 @@
 // proxy.ts에서 요청마다 로그인 세션을 확인·갱신하고, 바뀐 쿠키를 요청과 응답 양쪽에 싣는다
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
-import { supabaseEnv } from './server.ts';
+import { AUTH_COOKIE_OPTIONS, supabaseEnv } from './server.ts';
 
 export async function updateSession(request: NextRequest): Promise<NextResponse> {
   const { url, key } = supabaseEnv();
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(url, key, {
+    cookieOptions: AUTH_COOKIE_OPTIONS,
     cookies: {
       getAll() {
         return request.cookies.getAll();

@@ -13,10 +13,15 @@ export function supabaseEnv(): { url: string; key: string } {
   return { url, key };
 }
 
+// 로그인 토큰 쿠키는 서버만 읽는다(브라우저용 Supabase 클라이언트를 쓰지 않음). 그래서 브라우저 JS가 읽지 못하게 httpOnly로 둔다.
+// @supabase/ssr의 기본값은 httpOnly: false(나머지 path, sameSite: lax, maxAge는 기본값 그대로)
+export const AUTH_COOKIE_OPTIONS = { httpOnly: true } as const;
+
 export async function createClient() {
   const { url, key } = supabaseEnv();
   const cookieStore = await cookies();
   return createServerClient(url, key, {
+    cookieOptions: AUTH_COOKIE_OPTIONS,
     cookies: {
       getAll() {
         return cookieStore.getAll();
