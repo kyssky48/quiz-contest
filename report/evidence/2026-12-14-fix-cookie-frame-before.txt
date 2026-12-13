@@ -1,0 +1,59 @@
+# 생성: 2026-12-14 01:35 (KST)
+# 고치기 전 판: 배포 주소(https://quiz-contest-bice.vercel.app, build-sha 0c3d947 = 앱 코드가 지금 판과 같음)에 새 시험 security.spec.ts를 돌린 원문. 실패해야 정상
+# git log -1 --oneline: 9a1ea9d test: 허점 재점검(Task 16) 증거
+
+
+Running 2 tests using 1 worker
+
+(node:18440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\security.spec.ts:8:1 › 응답에 iframe 차단 머리말이 있다(X-Frame-Options: DENY, CSP frame-ancestors none) (3.8s)
+(node:14268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+로그인 토큰 쿠키: [{"name":"sb-kzmlzkcpvlshgeccpfkt-auth-token","httpOnly":false,"sameSite":"Lax"}]
+  x  2 tests\e2e\security.spec.ts:17:1 › 로그인 토큰 쿠키는 httpOnly라 브라우저 JS(document.cookie)로 읽을 수 없다 (7.8s)
+
+
+  1) tests\e2e\security.spec.ts:8:1 › 응답에 iframe 차단 머리말이 있다(X-Frame-Options: DENY, CSP frame-ancestors none) 
+
+    Error: / X-Frame-Options
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "DENY"
+    Received: undefined
+
+      10 |     const res = await request.get(path);
+      11 |     const h = res.headers();
+    > 12 |     expect(h['x-frame-options'], `${path} X-Frame-Options`).toBe('DENY');
+         |                                                             ^
+      13 |     expect(h['content-security-policy'] ?? '', `${path} CSP`).toContain("frame-ancestors 'none'");
+      14 |   }
+      15 | });
+        at C:\Users\kyssk\projects\quiz-contest\tests\e2e\security.spec.ts:12:61
+
+    Error Context: test-results\security-응답에-iframe-차단-머리말-2db22-Y-CSP-frame-ancestors-none-\error-context.md
+
+  2) tests\e2e\security.spec.ts:17:1 › 로그인 토큰 쿠키는 httpOnly라 브라우저 JS(document.cookie)로 읽을 수 없다 ──────
+
+    Error: [{"name":"sb-kzmlzkcpvlshgeccpfkt-auth-token","httpOnly":false,"sameSite":"Lax"}]
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      27 |   console.log('로그인 토큰 쿠키:', JSON.stringify(flags));
+      28 |   expect(auth.length).toBeGreaterThan(0);
+    > 29 |   expect(flags.every((f) => f.httpOnly), JSON.stringify(flags)).toBe(true);
+         |                                                                 ^
+      30 |   expect(await page.evaluate(() => document.cookie.includes('auth-token'))).toBe(false);
+      31 |
+      32 |   // httpOnly여도 서버가 쿠키를 읽어 로그인이 유지된다(새로 고침, 로그아웃)
+        at C:\Users\kyssk\projects\quiz-contest\tests\e2e\security.spec.ts:29:65
+
+    Error Context: test-results\security-로그인-토큰-쿠키는-httpOn-5d651-S-document-cookie-로-읽을-수-없다\error-context.md
+
+  2 failed
+    tests\e2e\security.spec.ts:8:1 › 응답에 iframe 차단 머리말이 있다(X-Frame-Options: DENY, CSP frame-ancestors none) 
+    tests\e2e\security.spec.ts:17:1 › 로그인 토큰 쿠키는 httpOnly라 브라우저 JS(document.cookie)로 읽을 수 없다 ───────
