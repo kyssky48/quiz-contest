@@ -20,6 +20,8 @@ export default function SetterPanel({ contestId, editable, data }: { contestId: 
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const busy = pending || !ready;
+  // 마지막으로 누른 단추의 intent. AI 초안은 20~60초 걸리므로 그동안 처리 중 안내를 보인다(result 칸 밖)
+  const [intent, setIntent] = useState('');
 
   // 문항 저장에 성공하면 문항 칸을 비운다(자료 칸은 그대로). 칸이 풀린 화면이 그려지기 전에 비우도록
   // effect가 아니라 그리는 중에 새 결과(seq)를 알아챈다(React 「이전 렌더의 값을 저장」 방식)
@@ -34,6 +36,7 @@ export default function SetterPanel({ contestId, editable, data }: { contestId: 
     e.preventDefault();
     const submitter = (e.nativeEvent as SubmitEvent).submitter;
     const fd = new FormData(e.currentTarget, submitter);
+    setIntent(String(fd.get('intent') ?? ''));
     startTransition(() => dispatch(fd));
   }
 
@@ -76,6 +79,11 @@ export default function SetterPanel({ contestId, editable, data }: { contestId: 
               AI 초안은 이 자료로 문항을 만들어 초안 목록에 더합니다(최대 90초). 근거의 출처는 비어 있으니 채운 뒤 승인하세요. AI가
               실패하면 아래 칸에 직접 넣으면 됩니다.
             </p>
+            {pending && intent === 'ai_draft' ? (
+              <p role="status" className="pending-note">
+                처리 중: AI 초안을 만드는 중입니다(최대 90초). 끝나면 아래 결과 칸에 결과가 나옵니다.
+              </p>
+            ) : null}
           </fieldset>
           <QuestionForm value={question} onChange={setQuestion} pending={busy} />
           </fieldset>
