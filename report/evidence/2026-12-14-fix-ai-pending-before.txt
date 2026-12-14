@@ -1,0 +1,41 @@
+# 생성: 2026-12-14 21:04 (KST)
+# 고치기 전 판: 로컬 개발 서버(http://localhost:3000)에 새 시험(ai.spec.ts 「처리 중」)을 돌린 원문. 실패해야 정상
+# git log -1 --oneline: 0110a0a fix: 로그인 쿠키 httpOnly, iframe 차단 머리말 (시험 파일만 작업 트리에서 바뀜)
+
+
+Running 1 test using 1 worker
+
+(node:37948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\ai.spec.ts:44:1 › AI 초안을 기다리는 동안 「처리 중」 안내가 보이고(result 밖), 끝나면 사라진다 (37.9s)
+
+
+  1) tests\e2e\ai.spec.ts:44:1 › AI 초안을 기다리는 동안 「처리 중」 안내가 보이고(result 밖), 끝나면 사라진다 ─────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('section.setter-panel').getByRole('status')
+    Expected: "처리 중: AI 초안을 만드는 중입니다(최대 90초). 끝나면 아래 결과 칸에 결과가 나옵니다."
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('section.setter-panel').getByRole('status') with timeout 30000ms
+      - waiting for locator('section.setter-panel').getByRole('status')
+
+
+      59 |   // 개발 서버에는 Next.js 표시기의 role=status(「Rendering...」)가 따로 있어 출제자 구역 안으로 좁힌다
+      60 |   const status = page.locator('section.setter-panel').getByRole('status');
+    > 61 |   await expect(status).toHaveText('처리 중: AI 초안을 만드는 중입니다(최대 90초). 끝나면 아래 결과 칸에 결과가 나옵니다.');
+         |                        ^
+      62 |   // result의 첫 낱말 규칙(제출·지각·막힘·실패)을 건드리지 않게 안내는 result 칸 밖에 둔다
+      63 |   await expect(page.getByTestId('result')).toHaveText('');
+      64 |   release();
+        at C:\Users\kyssk\projects\quiz-contest\tests\e2e\ai.spec.ts:61:24
+
+    Error Context: test-results\ai-AI-초안을-기다리는-동안-「처리-중」-안내가-보이고-result-밖-끝나면-사라진다\error-context.md
+
+    Error Context: test-results\ai-AI-초안을-기다리는-동안-「처리-중」-안내가-보이고-result-밖-끝나면-사라진다\error-context.md
+
+  1 failed
+    tests\e2e\ai.spec.ts:44:1 › AI 초안을 기다리는 동안 「처리 중」 안내가 보이고(result 밖), 끝나면 사라진다 ──────────────────

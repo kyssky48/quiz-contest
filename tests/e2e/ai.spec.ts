@@ -39,6 +39,33 @@ test('출제자 구역에 ai-draft 단추가 있고, 자료가 비면 AI를 부�
   await expect(page.locator('article')).toHaveCount(0);
 });
 
+// 사용자 보고(2026-12-14): AI 초안은 20~60초 걸리는데 그동안 화면에 바뀌는 글이 없어 「아무것도 바뀌지 않는」 것처럼 보임.
+// 서버 액션 요청(POST)을 브라우저에서 붙잡아 처리 중 상태를 만든다. 자료는 비워 오픈라우터는 부르지 않는다
+test('AI 초안을 기다리는 동안 「처리 중」 안내가 보이고(result 밖), 끝나면 사라진다', async ({ page }) => {
+  const id = await makeContest('setterA', 60 * 24, 60, '시험 AI 처리 중');
+  await login(page, 'setterA');
+  await page.goto(`/contests/${id}`);
+  let release = () => {};
+  const gate = new Promise<void>((r) => (release = r));
+  await page.route(
+    (url) => url.pathname === `/contests/${id}`,
+    async (route) => {
+      if (route.request().method() === 'POST') await gate;
+      await route.continue();
+    },
+  );
+  await expect(page.getByTestId('ai-draft')).toBeEnabled();
+  await page.getByTestId('ai-draft').click();
+  // 개발 서버에는 Next.js 표시기의 role=status(「Rendering...」)가 따로 있어 출제자 구역 안으로 좁힌다
+  const status = page.locator('section.setter-panel').getByRole('status');
+  await expect(status).toHaveText('처리 중: AI 초안을 만드는 중입니다(최대 90초). 끝나면 아래 결과 칸에 결과가 나옵니다.');
+  // result의 첫 낱말 규칙(제출·지각·막힘·실패)을 건드리지 않게 안내는 result 칸 밖에 둔다
+  await expect(page.getByTestId('result')).toHaveText('');
+  release();
+  await expect(page.getByTestId('result')).toHaveText('실패: 자료 칸에 글을 먼저 넣어 주세요. 아래 칸에 문항을 직접 넣어도 됩니다.');
+  await expect(status).toHaveCount(0);
+});
+
 test('다른 출제자와 응시자에게는 ai-draft가 없다(A-24)', async ({ page }) => {
   const id = await makeContest('setterA', 60 * 24, 60, '시험 AI 남의 대회');
   for (const user of ['setterB', 'playerA'] as const) {
