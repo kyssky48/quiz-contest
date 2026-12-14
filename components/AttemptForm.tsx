@@ -61,13 +61,22 @@ export default function AttemptForm({ contestId, view }: { contestId: string; vi
     const onVisibility = () => tracker.onVisibility(document.hidden);
     const onBlur = () => tracker.onBlur();
     const onFocus = () => tracker.onFocus();
+    // 새로 고침·주소 이동으로 페이지를 내릴 때 오는 숨김·blur는 이탈이 아니다(beforeunload·pagehide가 먼저 온다)
+    const onUnload = () => tracker.onUnload();
+    const onShow = () => tracker.onShow({ hidden: document.hidden, focused: document.hasFocus() });
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('blur', onBlur);
     window.addEventListener('focus', onFocus);
+    window.addEventListener('beforeunload', onUnload);
+    window.addEventListener('pagehide', onUnload);
+    window.addEventListener('pageshow', onShow);
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('focus', onFocus);
+      window.removeEventListener('beforeunload', onUnload);
+      window.removeEventListener('pagehide', onUnload);
+      window.removeEventListener('pageshow', onShow);
     };
   }, [view.attempt_id]);
 
