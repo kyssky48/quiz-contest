@@ -71,6 +71,27 @@ describe('createLeaveTracker', () => {
     t.onBlur();
     assert.equal(f.calls, 1);
   });
+
+  // 배포 주소 재현(2026-12-14 21:2x): 응시 중 새로 고침만 5번 해도 leave_count가 0,0,0,1,1로 늘어남.
+  // 페이지를 내릴 때(beforeunload·pagehide 뒤) 오는 숨김·blur는 다른 탭이나 창으로 옮겨 간 것이 아니다(공고 2.2절 4·8번)
+  test('페이지를 내리는 중(onUnload 뒤)에 오는 숨김과 blur는 세지 않는다(새로 고침은 이탈이 아님)', () => {
+    const f = counter();
+    const t = createLeaveTracker(f);
+    t.onUnload();
+    t.onVisibility(true);
+    t.onBlur();
+    assert.equal(f.calls, 0);
+  });
+
+  test('bfcache로 다시 보이면(onShow) 다시 세기 시작한다', () => {
+    const f = counter();
+    const t = createLeaveTracker(f);
+    t.onUnload();
+    t.onVisibility(true);
+    t.onShow({ hidden: false, focused: true });
+    t.onBlur();
+    assert.equal(f.calls, 1);
+  });
 });
 
 describe('remainingSeconds', () => {

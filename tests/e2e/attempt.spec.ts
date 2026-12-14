@@ -68,6 +68,33 @@ test.afterAll(async () => {
   await deleteTestContests();
 });
 
+// 배포 주소 재현(2026-12-14): 새로 고침만 했는데 leave_count가 가끔 1 늘어남(5번 중 1번). 페이지를 내리는 중의 숨김·blur를 이탈로 셈
+test('응시 중 새로 고침은 화면 이탈로 세지 않는다(공고 2.2절 4·8번)', async ({ page }) => {
+  test.setTimeout(150_000);
+  const id = await openContest('시험 새로 고침 이탈');
+  await login(page, 'playerA');
+  await page.goto(`/contests/${id}`);
+  await page.getByTestId('start-attempt').click();
+  await expect(page.getByTestId('submit-answers')).toBeEnabled();
+  const leaveCount = async () => {
+    const { data, error } = await admin().from('qz_attempts').select('leave_count').eq('contest_id', id).single();
+    if (error) throw new Error(error.message);
+    return data.leave_count as number;
+  };
+  const seen: number[] = [];
+  for (let i = 0; i < 8; i++) {
+    await page.reload();
+    await expect(page.getByTestId('submit-answers')).toBeEnabled();
+    // 내리는 중에 보낸 기록 요청이 서버에 닿을 시간을 준다
+    await page.waitForTimeout(1500);
+    seen.push(await leaveCount());
+  }
+  console.log('새로 고침마다 leave_count:', seen.join(','));
+  expect(seen.every((n) => n === 0), seen.join(',')).toBe(true);
+  await page.reload();
+  await expect(page.getByText('응시 화면을 0번 벗어났습니다')).toBeVisible();
+});
+
 test('응시 시작 → 고른 답 유지 → 화면 이탈 1번 → 제출 → 내 답안·순위표·leave-count(PLAN Task 12 Step 7)', async ({ page }) => {
   test.setTimeout(120_000);
   const id = await openContest('시험 응시 흐름');

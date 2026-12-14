@@ -1,0 +1,93 @@
+# 생성: 2026-12-14 21:44 (KST)
+# 고치기 전 판. git log -1 --oneline: d50735a fix: AI 초안 처리 중 안내 (시험 파일만 작업 트리에서 바뀜)
+# (1) 단위 시험 tests/unit/leave.test.ts
+
+(node:19104) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/leave.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\kyssk\projects\quiz-contest\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ createLeaveTracker
+  ✔ 탭 전환으로 blur와 숨김이 함께 와도 1번, 돌아왔다가 다시 나가면 2번(PLAN Task 12) (0.9045ms)
+  ✔ 순서가 바뀌어도(숨김 → blur) 1번 (0.1159ms)
+  ✔ 보이게 되었지만 포커스가 아직 안 왔으면 여전히 자리 비움(다시 세지 않음) (0.0812ms)
+  ✔ 숨김만 오고(blur 없이) 다시 보이면 「있음」으로 돌아오고, 다음 숨김에서 다시 센다 (0.0976ms)
+  ✔ 같은 신호가 반복되면 한 번만 (0.0926ms)
+  ✔ 포커스 없이 열린 화면은 처음에 세지 않고, 돌아온 뒤 다시 나갈 때 센다 (0.9862ms)
+  ✖ 페이지를 내리는 중(onUnload 뒤)에 오는 숨김과 blur는 세지 않는다(새로 고침은 이탈이 아님) (0.3269ms)
+  ✖ bfcache로 다시 보이면(onShow) 다시 세기 시작한다 (0.1225ms)
+✖ createLeaveTracker (4.2223ms)
+▶ remainingSeconds
+  ✔ 서버가 준 마감 시각과 서버 시각의 차에서, 화면을 연 뒤 지난 시간만 뺀다 (2.338ms)
+  ✔ 0 아래로 내려가지 않는다 (0.1584ms)
+  ✔ 브라우저 시계(Date.now)와 무관하다 (0.0947ms)
+✔ remainingSeconds (2.7834ms)
+ℹ tests 11
+ℹ suites 2
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.6203
+
+✖ failing tests:
+
+test at tests\unit\leave.test.ts:77:3
+✖ 페이지를 내리는 중(onUnload 뒤)에 오는 숨김과 blur는 세지 않는다(새로 고침은 이탈이 아님) (0.3269ms)
+  TypeError [Error]: t.onUnload is not a function
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/leave.test.ts:80:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+test at tests\unit\leave.test.ts:86:3
+✖ bfcache로 다시 보이면(onShow) 다시 세기 시작한다 (0.1225ms)
+  TypeError [Error]: t.onUnload is not a function
+      at TestContext.<anonymous> (file:///C:/Users/kyssk/projects/quiz-contest/tests/unit/leave.test.ts:89:7)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7)
+
+# (2) 배포 주소(https://quiz-contest-bice.vercel.app, build-sha d50735a)에 새 화면 시험 「새로 고침은 화면 이탈로 세지 않는다」
+
+
+Running 1 test using 1 worker
+
+(node:38112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+새로 고침마다 leave_count: 1,1,1,2,2,2,2,3
+  x  1 tests\e2e\attempt.spec.ts:72:1 › 응시 중 새로 고침은 화면 이탈로 세지 않는다(공고 2.2절 4·8번) (50.7s)
+
+
+  1) tests\e2e\attempt.spec.ts:72:1 › 응시 중 새로 고침은 화면 이탈로 세지 않는다(공고 2.2절 4·8번) ──────────────────────
+
+    Error: 1,1,1,2,2,2,2,3
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      91 |   }
+      92 |   console.log('새로 고침마다 leave_count:', seen.join(','));
+    > 93 |   expect(seen.every((n) => n === 0), seen.join(',')).toBe(true);
+         |                                                      ^
+      94 |   await page.reload();
+      95 |   await expect(page.getByText('응시 화면을 0번 벗어났습니다')).toBeVisible();
+      96 | });
+        at C:\Users\kyssk\projects\quiz-contest\tests\e2e\attempt.spec.ts:93:54
+
+    Error Context: test-results\attempt-응시-중-새로-고침은-화면-이탈로-세지-않는다-공고-2-2절-4·8번-\error-context.md
+
+    Error Context: test-results\attempt-응시-중-새로-고침은-화면-이탈로-세지-않는다-공고-2-2절-4·8번-\error-context.md
+
+  1 failed
+    tests\e2e\attempt.spec.ts:72:1 › 응시 중 새로 고침은 화면 이탈로 세지 않는다(공고 2.2절 4·8번) ───────────────────────

@@ -1,0 +1,179 @@
+# 생성: 2026-12-14 21:09 (KST)
+# 고친 뒤: 배포 주소(https://quiz-contest-bice.vercel.app, build-sha d50735a)에 화면 시험 전체. E2E_AI=1(오픈라우터 실제 호출 포함), 틀린 키 시험은 건너뜀. git log -1 --oneline: d50735a fix: AI 초안 처리 중 안내
+
+
+> quiz-contest@0.1.0 test:e2e:local
+> node --env-file=.env.test node_modules/@playwright/test/cli.js test
+
+
+Running 34 tests using 1 worker
+
+(node:2256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\ai.spec.ts:32:1 › 출제자 구역에 ai-draft 단추가 있고, 자료가 비면 AI를 부르지 않고 「실패」와 손으로 넣는 칸 안내 (10.6s)
+  ok  2 tests\e2e\ai.spec.ts:44:1 › AI 초안을 기다리는 동안 「처리 중」 안내가 보이고(result 밖), 끝나면 사라진다 (10.1s)
+  ok  3 tests\e2e\ai.spec.ts:69:1 › 다른 출제자와 응시자에게는 ai-draft가 없다(A-24) (22.2s)
+AI 결과: AI 초안 5개를 만들었습니다: 근거의 출처를 채우고 내용을 확인한 뒤 승인하세요 / 초안 카드 5
+  ok  4 tests\e2e\ai.spec.ts:82:1 › 실제 호출: 초안이 생기거나 「실패」와 손으로 넣는 칸 안내(공고 3.1.1항 ⑧) (59.7s)
+  -   5 tests\e2e\ai.spec.ts:108:1 › 틀린 키: 「실패」와 손으로 넣는 칸 안내, 손으로 넣기는 그대로 된다(R-AI-2)
+  x   6 tests\e2e\attempt.spec.ts:71:1 › 응시 시작 → 고른 답 유지 → 화면 이탈 1번 → 제출 → 내 답안·순위표·leave-count(PLAN Task 12 Step 7) (2.0m)
+(node:8928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 tests\e2e\attempt.spec.ts:152:1 › 5분이 지난 미제출 응시: 이어 풀기 링크, 문항 그대로, 제출하면 「지각」, 순위표에 없음(보충 1번, R-SUB-4) (18.7s)
+  ok  8 tests\e2e\attempt.spec.ts:174:1 › 응시 화면에서 「대회 화면으로」 링크로 나가면 화면 이탈 1번(R-LEAVE-1) (12.3s)
+  ok  9 tests\e2e\attempt.spec.ts:187:1 › 정답 공개 시각 뒤에는 행마다 correct-choice(R-MY-1) (10.3s)
+  ok 10 tests\e2e\attempt.spec.ts:208:1 › 외부인: 첫 화면 → 대회 링크 → 순위표, 응시 단추 없음(공고 2.6.1·2.6.8항) (7.6s)
+  ok 11 tests\e2e\attempt.spec.ts:228:1 › 시작 전 대회와 승인 문항이 모자란 대회에는 start-attempt가 없다(R-ATT-2·3) (15.4s)
+  ok 12 tests\e2e\auth.spec.ts:14:1 › 로그아웃 상태의 첫 화면에 로그인 칸 4개가 있다(공고 2.6.2항) (2.4s)
+  ok 13 tests\e2e\auth.spec.ts:22:1 › 출제자로 로그인하면 이름·역할·로그아웃이 보이고, 로그아웃하면 로그인 칸으로 돌아온다 (6.7s)
+  ok 14 tests\e2e\auth.spec.ts:34:1 › 역할이 없는 계정은 로그인 뒤 역할 선택 화면으로 간다(R-ROLE-3) (5.2s)
+  ok 15 tests\e2e\auth.spec.ts:45:1 › 틀린 비밀번호는 result에 「막힘」 (3.8s)
+  ok 16 tests\e2e\auth.spec.ts:51:1 › 역할이 있는 사용자가 /onboarding에 오면 첫 화면으로 돌아간다 (6.2s)
+  ok 17 tests\e2e\auth.spec.ts:58:1 › 인증 코드가 틀린 callback은 다른 사이트로 가지 않고 첫 화면에 「막힘」(A-26) (3.6s)
+  ok 18 tests\e2e\contests.spec.ts:36:1 › 출제자가 대회를 저장하면 대회 화면으로 가고, 넣은 한국 시각이 그대로 보인다(R-CON-5·6) (14.9s)
+  ok 19 tests\e2e\contests.spec.ts:59:1 › 빈칸·틀린 값은 500 오류가 아니라 result에 「막힘」(Review Focus 5, A-20) (22.7s)
+  ok 20 tests\e2e\contests.spec.ts:77:1 › 제목의 HTML은 목록과 대회 화면에 글자 그대로 보이고 실행되지 않는다(A-25) (10.3s)
+  ok 21 tests\e2e\contests.spec.ts:95:1 › 응시자에게는 대회 개최 링크가 없고, /contests/new에는 양식이 없다(R-CON-1) (6.7s)
+  ok 22 tests\e2e\contests.spec.ts:103:1 › 외부인도 첫 화면에서 대회 목록과 대회 화면을 본다(공고 2.6.1항) (6.0s)
+  ok 23 tests\e2e\contests.spec.ts:117:1 › 없는 대회는 404 화면 (3.3s)
+== 첫 화면(시험출제자A)
+① 이 화면에 있는 공고 표지 4개: logout, contest-new, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== /contests/new(시험출제자A)
+① 이 화면에 있는 공고 표지 7개: contest-title, contest-starts, contest-ends, contest-save, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 대회 화면(시험출제자A, 승인 5개)
+① 이 화면에 있는 공고 표지 16개: question-body, question-choice-1, question-choice-2, question-choice-3, question-choice-4, question-correct, question-save, source-text, source-save, ai-draft, question-criterion, question-evidence, question-evidence-source, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 1개: question-unapprove
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 대회 화면(시험응시자A, 응시 전)
+① 이 화면에 있는 공고 표지 4개: start-attempt, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 응시 화면(시험응시자A)
+① 이 화면에 있는 공고 표지 6개: attempt-question, answer-choice, submit-answers, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 20 / 전체 answer-choice 20
+== 대회 화면(시험응시자A, 제출 뒤)
+① 이 화면에 있는 공고 표지 12개: result, my-answers, my-score, my-answer-row, my-choice, leaderboard-row, rank, name, score, elapsed, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 첫 화면(외부인)
+① 이 화면에 있는 공고 표지 8개: login-email, login-password, login-submit, login-github, contest-link, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+== 대회 화면(외부인)
+① 이 화면에 있는 공고 표지 7개: leaderboard-row, rank, name, score, elapsed, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 0 / 전체 answer-choice 0
+  ok 24 tests\e2e\grader-flow.spec.ts:70:1 › 채점 순서: 개최 → 자료·문항 5개 저장·승인 → 시작 대기 → 응시·제출 → 내 답안 → 순위표 → 외부인 순위표 (3.5m)
+== 응시 화면(315초 뒤 다시 열기)
+① 이 화면에 있는 공고 표지 6개: attempt-question, answer-choice, submit-answers, result, build-sha, submitter
+② 공고에 없는 이름(오타 의심) 0개: 없음
+③ (보충 3번) attempt-question 안의 answer-choice 20 / 전체 answer-choice 20
+  ok 25 tests\e2e\grader-flow.spec.ts:166:1 › 지각: 응시 뒤 315초 → 응시 화면을 다시 열어도 문항이 남고, 제출하면 「지각」, 순위표에 없음(보충 1·3번) (5.6m)
+  ok 26 tests\e2e\security.spec.ts:8:1 › 응답에 iframe 차단 머리말이 있다(X-Frame-Options: DENY, CSP frame-ancestors none) (1.9s)
+로그인 토큰 쿠키: [{"name":"sb-kzmlzkcpvlshgeccpfkt-auth-token","httpOnly":true,"sameSite":"Lax"}]
+  ok 27 tests\e2e\security.spec.ts:17:1 › 로그인 토큰 쿠키는 httpOnly라 브라우저 JS(document.cookie)로 읽을 수 없다 (7.7s)
+  ok 28 tests\e2e\setter.spec.ts:64:1 › 채점 순서: 자료를 넣고 양식 1개를 채워 저장하면 초안이 되고, 그 초안의 승인 단추로 승인된다 (15.9s)
+  ok 29 tests\e2e\setter.spec.ts:103:1 › 승인 조건을 어긴 초안은 승인 단추가 막히고 남은 문제가 글로 보인다(공고 2.5절 3번) (18.7s)
+  ok 30 tests\e2e\setter.spec.ts:156:1 › 빈칸 문항 저장은 result에 「막힘」이고 넣은 값이 남는다(Review Focus 5) (9.4s)
+  ok 31 tests\e2e\setter.spec.ts:167:1 › 승인 취소와 삭제 (13.1s)
+  ok 32 tests\e2e\setter.spec.ts:186:1 › 처리 중에는 result에 앞 글이 남지 않고, 넣은 칸이 처리 결과로 지워지지 않는다 (14.7s)
+  ok 33 tests\e2e\setter.spec.ts:220:1 › 시작한 대회는 입력 칸과 단추가 없고, 응시 목록에 화면 이탈 횟수가 보인다(A-18, R-LEAVE-4) (7.5s)
+  ok 34 tests\e2e\setter.spec.ts:243:1 › 다른 출제자와 응시자, 외부인에게는 출제자 구역과 자료가 없다(A-17·32) (17.2s)
+
+
+  1) tests\e2e\attempt.spec.ts:71:1 › 응시 시작 → 고른 답 유지 → 화면 이탈 1번 → 제출 → 내 답안·순위표·leave-count(PLAN Task 12 Step 7) 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('logout')
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('logout') with timeout 30000ms
+      - waiting for getByTestId('logout')
+      - Test timeout of 120000ms exceeded.
+
+
+      21 |   await page.getByTestId('login-password').fill(testPassword());
+      22 |   await page.getByTestId('login-submit').click();
+    > 23 |   await expect(page.getByTestId('logout')).toBeVisible();
+         |                                            ^
+      24 | }
+      25 |
+      26 | async function logout(page: Page) {
+        at login (C:\Users\kyssk\projects\quiz-contest\tests\e2e\attempt.spec.ts:23:44)
+        at C:\Users\kyssk\projects\quiz-contest\tests\e2e\attempt.spec.ts:74:3
+
+    Error: setterA의 id를 얻지 못함: fetch failed
+
+       at ..\db\helpers.ts:69
+
+      67 |   const c = await signedIn(user);
+      68 |   const { data, error } = await c.auth.getUser();
+    > 69 |   if (error || !data.user) throw new Error(`${user}의 id를 얻지 못함: ${error?.message}`);
+         |                                  ^
+      70 |   return data.user.id;
+      71 | }
+      72 |
+        at userId (C:\Users\kyssk\projects\quiz-contest\tests\db\helpers.ts:69:34)
+        at deleteTestContests (C:\Users\kyssk\projects\quiz-contest\tests\db\helpers.ts:82:20)
+        at C:\Users\kyssk\projects\quiz-contest\tests\e2e\attempt.spec.ts:68:3
+
+    Error Context: test-results\attempt-응시-시작-→-고른-답-유지-→--de7bb--count-PLAN-Task-12-Step-7-\error-context.md
+
+    Error Context: test-results\attempt-응시-시작-→-고른-답-유지-→--de7bb--count-PLAN-Task-12-Step-7-\error-context.md
+
+  Slow test file: tests\e2e\grader-flow.spec.ts (9.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\e2e\attempt.spec.ts:71:1 › 응시 시작 → 고른 답 유지 → 화면 이탈 1번 → 제출 → 내 답안·순위표·leave-count(PLAN Task 12 Step 7) 
+  1 skipped
+  32 passed (18.3m)
+
+# ---- 다시 돌림 2026-12-14 21:28 (KST): 위에서 실패한 attempt.spec.ts:71 1개(로그인 대기 시간 초과, 같은 때 로컬→Supabase도 fetch failed). build-sha d50735a, git log -1 --oneline: d50735a fix: AI 초안 처리 중 안내
+
+
+Running 1 test using 1 worker
+
+(node:10480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\attempt.spec.ts:71:1 › 응시 시작 → 고른 답 유지 → 화면 이탈 1번 → 제출 → 내 답안·순위표·leave-count(PLAN Task 12 Step 7) (44.8s)
+
+
+  1) tests\e2e\attempt.spec.ts:71:1 › 응시 시작 → 고른 답 유지 → 화면 이탈 1번 → 제출 → 내 답안·순위표·leave-count(PLAN Task 12 Step 7) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('응시 화면을 1번 벗어났습니다')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('응시 화면을 1번 벗어났습니다') with timeout 30000ms
+      - waiting for getByText('응시 화면을 1번 벗어났습니다')
+
+
+      111 |     window.dispatchEvent(new Event('focus'));
+      112 |   });
+    > 113 |   await expect(page.getByText('응시 화면을 1번 벗어났습니다')).toBeVisible();
+          |                                                    ^
+      114 |   await page.screenshot({ path: 'report/evidence/2026-12-10-task12-attempt.png', fullPage: true });
+      115 |
+      116 |   await page.getByTestId('submit-answers').click();
+        at C:\Users\kyssk\projects\quiz-contest\tests\e2e\attempt.spec.ts:113:52
+
+    Error Context: test-results\attempt-응시-시작-→-고른-답-유지-→--de7bb--count-PLAN-Task-12-Step-7-\error-context.md
+
+    Error Context: test-results\attempt-응시-시작-→-고른-답-유지-→--de7bb--count-PLAN-Task-12-Step-7-\error-context.md
+
+  1 failed
+    tests\e2e\attempt.spec.ts:71:1 › 응시 시작 → 고른 답 유지 → 화면 이탈 1번 → 제출 → 내 답안·순위표·leave-count(PLAN Task 12 Step 7) 
